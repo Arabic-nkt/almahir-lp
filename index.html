@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Mahir Talent Exam - 14-Day Quiz Challenge | Karinkallai V P A L P School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        malayalam: ['"Noto Sans Malayalam"', 'sans-serif'],
+                        arabic: ['"Noto Naskh Arabic"', '"Amiri"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#d1fae5 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+        }
+        .arabic-text {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            direction: rtl;
+            line-height: 1.85;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.94); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes floatStar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(6deg); }
+        }
+        .star-float {
+            animation: floatStar 2.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 selection:bg-emerald-200">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-800 text-white shadow-lg sticky top-0 z-30 border-b-4 border-amber-400">
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-xl shadow-md shrink-0">
+                    🌙
+                </div>
+                <div>
+                    <p class="text-[10px] sm:text-xs font-bold text-amber-300 tracking-wide">
+                        Karinkallai V P A L P School (കരിങ്കല്ലായി വി പി എ എൽ പി സ്കൂൾ)
+                    </p>
+                    <h1 class="text-sm sm:text-lg font-extrabold leading-tight">
+                        Al Mahir Talent Exam - 14-Day Quiz Challenge
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="soundToggleBtn" onclick="toggleSound()" title="Sound On/Off" class="bg-white/15 hover:bg-white/25 active:scale-95 transition-all p-2.5 rounded-xl border border-white/20 text-amber-300">
+                    <span id="soundIcon">🔊</span>
+                </button>
+                <button id="teacherNavBtn" onclick="openTeacherLogin()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 active:scale-95 transition-all px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-sm">
+                    <span>👩‍🏫</span>
+                    <span class="hidden sm:inline">Teacher Dashboard</span>
+                    <span class="sm:hidden">Teacher</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
+        
+        <!-- Custom Notification Toast -->
+        <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all max-w-[90vw]">
+            <span id="toastIcon">ℹ️</span>
+            <span id="toastMsg">സന്ദേശം</span>
+        </div>
+
+        <!-- VIEW 1: STUDENT HOME & DAY SELECTION -->
+        <section id="studentHomeView" class="animate-pop space-y-6">
+            <!-- Welcome & Name Card -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-emerald-100 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 bg-amber-100 rounded-full opacity-60 pointer-events-none"></div>
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                            LP Section • Class 4
+                        </span>
+                        <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                            ⭐ 12/15 = Mahir Star
+                        </span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-1">
+                        പ്രിയ വിദ്യാർത്ഥികളേ, സ്വാഗതം! 🌟
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-5">
+                        അൽ മാഹിർ അറബിക് ടാലന്റ് പരീക്ഷയ്ക്കായി ദിവസവും 15 ചോദ്യങ്ങൾ വീതം കളിച്ച് പഠിക്കാം. പേരെഴുതി ഇന്നത്തെ ദിവസം തിരഞ്ഞെടുക്കൂ!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                        <div class="flex-grow max-w-md">
+                            <label for="studentNameInput" class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-1.5">
+                                കുട്ടിയുടെ പേര് (Student Name) <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="studentNameInput" placeholder="ഉദാ: മുഹമ്മദ് ഇഷാൻ / ഫാത്തിമ ഹിബ" 
+                                class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 focus:border-emerald-600 focus:outline-none text-base font-bold bg-emerald-50/40"
+                                oninput="saveNameLocally()">
+                        </div>
+                        <button onclick="copyAppLink()" class="px-4 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
+                            <span>🔗</span>
+                            <span>ലിങ്ക് ഷെയർ ചെയ്യുക</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14 Days Grid -->
+            <div>
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">ദിവസം തിരഞ്ഞെടുക്കുക (Select Day 1 - 14)</h3>
+                    <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-xl">15 Qs / Day</span>
+                </div>
+                
+                <div id="daysGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: ACTIVE QUIZ GAMEPLAY -->
+        <section id="quizView" class="hidden animate-pop max-w-2xl mx-auto">
+            <!-- Top Progress Bar -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-emerald-100 mb-4">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 mb-2">
+                    <span id="quizDayBadge" class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-xl font-extrabold">Day 1</span>
+                    <span id="quizPlayerBadge" class="text-emerald-950 font-extrabold truncate max-w-[150px]">കുട്ടി</span>
+                    <span id="quizScoreBadge" class="bg-amber-100 text-amber-800 px-3 py-1 rounded-xl font-extrabold">സ്കോർ: 0</span>
+                </div>
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                    <div id="quizProgressBar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full transition-all duration-300" style="width: 6.6%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-bold text-slate-400 mt-1.5">
+                    <span id="questionCounterText">ചോദ്യം 1 / 15</span>
+                    <button onclick="confirmExitQuiz()" class="text-rose-500 hover:underline font-bold">പുറത്തുകടക്കുക ✕</button>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-lg border-2 border-emerald-100">
+                <div class="mb-6 text-center">
+                    <span class="inline-block text-xs font-bold text-slate-400 mb-2" id="qNumberTag">ചോദ്യബാങ്ക് #1</span>
+                    <h2 id="arabicQuestionText" class="arabic-text text-2xl sm:text-3xl font-bold text-emerald-950 mb-3">
+                        <!-- Arabic Question -->
+                    </h2>
+                    <p id="malayalamHintText" class="text-xs sm:text-base font-semibold text-slate-600 bg-slate-50 py-2 px-4 rounded-2xl inline-block border border-slate-100">
+                        <!-- Malayalam translation/hint -->
+                    </p>
+                </div>
+
+                <!-- Options Container -->
+                <div id="optionsContainer" class="grid grid-cols-1 gap-3">
+                    <!-- 4 Option Buttons -->
+                </div>
+
+                <!-- Instant Feedback Banner -->
+                <div id="feedbackBanner" class="hidden mt-5 p-4 rounded-2xl text-center font-bold text-sm sm:text-base animate-pop">
+                    <!-- Feedback text -->
+                </div>
+
+                <!-- Next Button -->
+                <div id="nextBtnWrapper" class="hidden mt-5">
+                    <button onclick="nextQuestion()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2">
+                        <span id="nextBtnText">അടുത്ത ചോദ്യം</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULT & CELEBRATION SCREEN -->
+        <section id="resultView" class="hidden animate-pop max-w-xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-amber-200 text-center relative overflow-hidden">
+                <div id="resultIcon" class="text-6xl mb-3 star-float">⭐</div>
+                <h2 id="resultTitle" class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mb-1">
+                    അഭിനന്ദനങ്ങൾ!
+                </h2>
+                <p id="resultSubtitle" class="text-xs sm:text-base font-semibold text-slate-600 mb-5">
+                    നിങ്ങൾ ഇന്നത്തെ ക്വിസ് വിജയകരമായി പൂർത്തിയാക്കി!
+                </p>
+
+                <!-- Score Card -->
+                <div class="bg-gradient-to-br from-emerald-50 to-amber-50 rounded-3xl p-5 border border-emerald-200 mb-6">
+                    <p class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1" id="resStudentMeta">
+                        വിദ്യാർത്ഥി • Day 1
+                    </p>
+                    <div class="text-4xl sm:text-5xl font-extrabold text-emerald-800 my-1">
+                        <span id="resScoreNum">14</span> <span class="text-2xl text-slate-400">/ 15</span>
+                    </div>
+                    <p id="resPercentageText" class="text-xs font-bold text-emerald-700 mb-2">93% മാർക്ക്</p>
+                    <div id="mahirStarBadge" class="inline-flex items-center gap-1.5 bg-amber-400 text-emerald-950 font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm">
+                        <span>⭐</span>
+                        <span>മാഹിർ സ്റ്റാർ (Mahir Star) നേടി!</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-3">
+                    <button onclick="shareOnWhatsApp()" class="w-full py-4 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-base shadow-md active:scale-98 transition-all flex items-center justify-center gap-2">
+                        <span class="text-xl">📲</span>
+                        <span>Share Score on WhatsApp</span>
+                    </button>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="retryCurrentDay()" class="py-3.5 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm transition-all">
+                            🔄 വീണ്ടും കളിക്കുക
+                        </button>
+                        <button onclick="goHome()" class="py-3.5 px-4 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm transition-all">
+                            🏠 Play Another Day
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Mistake Review -->
+                <div id="reviewSection" class="mt-7 text-left border-t border-slate-100 pt-5">
+                    <h4 class="text-sm font-extrabold text-slate-700 mb-3">ഉത്തരങ്ങളുടെ അവലോകനം (Answer Review):</h4>
+                    <div id="reviewList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                        <!-- Review items -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: TEACHER DASHBOARD (PIN PROTECTED: 1936) -->
+        <section id="teacherDashboardView" class="hidden animate-pop space-y-5">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full mb-1">
+                        Teacher Live Dashboard • Karinkallai V P A L P School
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950">
+                        വിദ്യാർത്ഥികളുടെ ലൈവ് സ്കോർ ലിസ്റ്റ്
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        കുട്ടികൾ ക്വിസ് പൂർത്തിയാക്കുമ്പോൾ തത്സമയം (Real-time) ഇവിടെ അപ്ഡേറ്റ് ആകും.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="copyLeaderboardSummary()" class="px-4 py-2.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all">
+                        📋 Copy Leaderboard for WhatsApp
+                    </button>
+                    <button onclick="openResetModal()" class="px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition-all">
+                        🗑️ Reset
+                    </button>
+                    <button onclick="exitTeacherMode()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition-all">
+                        ← കുട്ടികളുടെ പേജ്
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats & Filter Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                    <p class="text-xs text-slate-500 font-bold">ആകെ ശ്രമങ്ങൾ</p>
+                    <p id="statTotalAttempts" class="text-2xl font-extrabold text-emerald-900 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                    <p class="text-xs text-slate-500 font-bold">Mahir Stars ⭐ (≥12)</p>
+                    <p id="statTotalStars" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm col-span-2">
+                    <label for="dayFilterSelect" class="block text-xs text-slate-500 font-bold mb-1">ദിവസം തിരഞ്ഞെടുക്കുക (Filter by Day):</label>
+                    <select id="dayFilterSelect" onchange="renderTeacherTable()" class="w-full p-2 rounded-xl border border-emerald-200 text-sm font-bold text-emerald-950 bg-emerald-50/50 focus:outline-none">
+                        <option value="ALL">All Days (എല്ലാ ദിവസങ്ങളും)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Live Results Table -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-emerald-900 text-white text-xs sm:text-sm">
+                                <th class="py-3.5 px-4 font-bold">#</th>
+                                <th class="py-3.5 px-4 font-bold">Student Name</th>
+                                <th class="py-3.5 px-4 font-bold">Day</th>
+                                <th class="py-3.5 px-4 font-bold">Score (/15)</th>
+                                <th class="py-3.5 px-4 font-bold">Star Status</th>
+                                <th class="py-3.5 px-4 font-bold">Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                            <tr>
+                                <td colspan="6" class="py-8 text-center text-slate-400 font-semibold">
+                                    വിവരങ്ങൾ ശേഖരിക്കുന്നു...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Teacher PIN Modal -->
+    <div id="teacherPinModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl animate-pop text-center">
+            <div class="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
+                🔐
+            </div>
+            <h3 class="text-xl font-extrabold text-emerald-950 mb-1">Teacher Dashboard</h3>
+            <p class="text-xs text-slate-500 mb-4">
+                തുടരാൻ 4 അക്ക പിൻ നമ്പർ നൽകുക (PIN: 1936)
+            </p>
+            <input type="password" id="teacherPinInput" maxlength="4" inputmode="numeric" placeholder="••••"
+                class="w-40 text-center text-2xl tracking-[0.5em] font-extrabold py-2.5 px-4 rounded-2xl border-2 border-emerald-200 focus:border-emerald-600 focus:outline-none mb-4">
+            <div class="flex gap-2">
+                <button onclick="closeTeacherModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+                    റദ്ദാക്കുക
+                </button>
+                <button onclick="verifyTeacherPin()" class="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">
+                    പ്രവേശിക്കുക
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Entries Modal -->
+    <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl animate-pop text-center">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1">എൻട്രികൾ മായ്ക്കണോ?</h3>
+            <p class="text-xs text-slate-500 mb-5">നിലവിൽ തിരഞ്ഞെടുത്ത ഫിൽറ്ററിലുള്ള സ്കോറുകൾ ഡിലീറ്റ് ആകുന്നതാണ്.</p>
+            <div class="flex gap-2">
+                <button onclick="document.getElementById('resetConfirmModal').classList.add('hidden')" class="flex-1 py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm">
+                    വേണ്ട
+                </button>
+                <button onclick="clearTeacherEntries()" class="flex-1 py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">
+                    മായ്ക്കുക (Clear)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exit Quiz Confirm Modal -->
+    <div id="exitQuizModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl animate-pop text-center">
+            <div class="text-4xl mb-2">🤔</div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1">ക്വിസ് നിർത്തുകയാണോ?</h3>
+            <p class="text-xs text-slate-500 mb-5">ഇപ്പോൾ പുറത്തുകടന്നാൽ ഈ കളിയുടെ സ്കോർ സേവ് ആകില്ല.</p>
+            <div class="flex gap-2">
+                <button onclick="document.getElementById('exitQuizModal').classList.add('hidden')" class="flex-1 py-3 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-sm">
+                    തുടരുക
+                </button>
+                <button onclick="goHome()" class="flex-1 py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">
+                    പുറത്തുകടക്കുക
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script with Complete 210-Question Bank & Firebase Sync -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 1. SOUND EFFECTS (Tone.js)
+        // =========================================================================
+        let soundEnabled = true;
+        window.toggleSound = function() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+        };
+
+        function playSound(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+                const synth = new Tone.Synth().toDestination();
+                if (type === 'correct') {
+                    synth.triggerAttackRelease("C5", "16n", Tone.now());
+                    synth.triggerAttackRelease("E5", "16n", Tone.now() + 0.08);
+                    synth.triggerAttackRelease("G5", "8n", Tone.now() + 0.16);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease("E3", "8n", Tone.now());
+                    synth.triggerAttackRelease("C3", "8n", Tone.now() + 0.12);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease("C5", "16n", Tone.now());
+                    synth.triggerAttackRelease("E5", "16n", Tone.now() + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", Tone.now() + 0.2);
+                    synth.triggerAttackRelease("C6", "4n", Tone.now() + 0.3);
+                }
+            } catch (e) { /* ignore audio errors */ }
+        }
+
+        // =========================================================================
+        // 2. COMPLETE 14-DAY QUESTION BANK (ALL 200 PDF QUESTIONS + 10 BONUS)
+        // =========================================================================
+        const DAY_TOPICS = [
+            { day: 1, title: "അറബി ഭാഷ & ഒറ്റയാൻ", icon: "📘" },
+            { day: 2, title: "വിപരീതപദങ്ങൾ & ബഹുവചനം", icon: "🔄" },
+            { day: 3, title: "കടങ്കഥകൾ & പദാവലി", icon: "🧩" },
+            { day: 4, title: "ദിവസങ്ങൾ & ക്രിയകൾ", icon: "📅" },
+            { day: 5, title: "സ്കൂൾ & തൊഴിലുകൾ", icon: "🏫" },
+            { day: 6, title: "നിത്യോപയോഗ പദങ്ങൾ", icon: "🎒" },
+            { day: 7, title: "ചരിത്രം & ദിനങ്ങൾ", icon: "🇮🇳" },
+            { day: 8, title: "ദേശീയ നേതാക്കൾ", icon: "🏛️" },
+            { day: 9, title: "കേരള ചരിത്രം", icon: "🌴" },
+            { day: 10, title: "ബഹിരാകാശം & ഭരണഘടന", icon: "🚀" },
+            { day: 11, title: "ഖുർആൻ & സ്വഹാബികൾ", icon: "🕌" },
+            { day: 12, title: "ഇസ്ലാമിക ചരിത്രം", icon: "🌙" },
+            { day: 13, title: "പൊതുവിജ്ഞാനം & സ്പോർട്സ്", icon: "🏆" },
+            { day: 14, title: "ഗ്രാൻഡ് ഫിനാലെ റിവിഷൻ", icon: "👑" }
+        ];
+
+        const ALL_QUESTIONS = [
+            // --- DAY 1 (Q1 - Q15) ---
+            { id: 1, ar: "مَا لُغَةُ الضَّادِ ؟", ml: "ളാദ് എന്ന അക്ഷരത്തിന്റെ ഭാഷ ഏതാണ്?", opts: ["اللُّغَةُ الْإِنْجِلِيزِيَّةُ", "اللُّغَةُ الْعَرَبِيَّةُ", "اللُّغَةُ الْهِنْدِيَّةُ", "اللُّغَةُ الْمَلَيَالَمِيَّةُ"], ans: 1 },
+            { id: 2, ar: "مَا الْمُتَرَادِفُ لِكَلِمَةِ \"أَبْ\"؟", ml: "'അബ്' എന്ന വാക്കിന്റെ പര്യായപദം എന്ത്?", opts: ["وَلَدٌ", "أَخٌ", "وَالِدٌ", "جَدٌّ"], ans: 2 },
+            { id: 3, ar: "يُحْتَفَلُ بِيَوْمِ عِيدِ الْأَطْفَالِ فِي ........ ؟", ml: "ശിശുദിനം ആഘോഷിക്കുന്നത് എന്നാണ്?", opts: ["١٤ نوفمبر (നവംബർ 14)", "٥ سبتمبر (സെപ്റ്റംബർ 5)", "١٥ أغسطس (ഓഗസ്റ്റ് 15)", "١٨ ديسمبر (ഡിസംബർ 18)"], ans: 0 },
+            { id: 4, ar: "أَكْتُبِ الشَّاذَّ: (طَمَاطِم - بَامِيَا - بَاذِنْجَان - تُفَّاح)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["طَمَاطِم", "بَامِيَا", "بَاذِنْجَان", "تُفَّاح"], ans: 3 },
+            { id: 5, ar: "مَا هِيَ الْفَاكِهَةُ الرَّسْمِيَّةُ لِكِيرَالَام؟", ml: "കേരളത്തിന്റെ ഔദ്യോഗിക ഫലം ഏത്?", opts: ["مَوْزٌ", "فَنَسْ (ചക്ക)", "تُفَّاحٌ", "عِنَبٌ"], ans: 1 },
+            { id: 6, ar: "فِي الْأُسْبُوعِ ........ أَيَّامٍ ؟", ml: "ഒരാഴ്ചയിൽ എത്ര ദിവസങ്ങളുണ്ട്?", opts: ["خَمْسَةُ", "سِتَّةُ", "سَبْعَةُ", "عَشَرَةُ"], ans: 2 },
+            { id: 7, ar: "مَا مُفْرَدُ \"آبَار\"؟", ml: "'ആബാർ' (കിണറുകൾ) എന്നതിന്റെ ഏകവചനം എന്ത്?", opts: ["بَحْرٌ", "نَهْرٌ", "بِئْرٌ", "مَاءٌ"], ans: 2 },
+            { id: 8, ar: "مِنَ الْوَجَبَاتِ السَّرِيعَةِ :", ml: "ഫാസ്റ്റ് ഫുഡിൽ പെടുന്നത് ഏത്?", opts: ["حَلِيب", "مَوْزَة", "رُزّ", "بَرْجَر"], ans: 3 },
+            { id: 9, ar: "مَا مُفْرَدُ كَلِمَةِ \"أَوْلَاد\"؟", ml: "'ഔലാദ്' എന്ന വാക്കിന്റെ ഏകവചനം എന്ത്?", opts: ["بِنْتٌ", "وَلَدٌ", "طِفْلٌ", "رَجُلٌ"], ans: 1 },
+            { id: 10, ar: "اكْتُبْ غَيْرَ الْمُتَجَانِسِ : (بَحْرٌ - بِئْرٌ - فَأْرٌ - نَهْرٌ)", ml: "കൂട്ടത്തിൽ ചേരാത്തത് ഏത്?", opts: ["بَحْرٌ", "بِئْرٌ", "فَأْرٌ", "نَهْرٌ"], ans: 2 },
+            { id: 11, ar: "(١ = وَاحِدٌ) ، (١٠ = عَشَرَةٌ) ، (١٠٠ = ........) ، (١٠٠٠ = أَلْفٌ)", ml: "100-ന് അറബിയിൽ എന്ത് പറയും?", opts: ["مِائَةٌ", "عِشْرُونَ", "خَمْسُونَ", "تِسْعُونَ"], ans: 0 },
+            { id: 12, ar: "مُفْرَدُ \"بَلَابِل\"؟", ml: "'ബലാബിൽ' എന്നതിന്റെ ഏകവചനം എന്ത്?", opts: ["غُرَابٌ", "عُصْفُورٌ", "بُلْبُلٌ", "حَمَامَةٌ"], ans: 2 },
+            { id: 13, ar: "مَعْنَى \"دَرْدَشَة\" فِي الْإِنْجِلِيزِيَّة؟", ml: "'ദർദശ' എന്ന വാക്കിന്റെ ഇംഗ്ലീഷ് അർത്ഥം എന്ത്?", opts: ["Reading", "Writing", "Chatting", "Playing"], ans: 2 },
+            { id: 14, ar: "اخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ:", ml: "ശരിയായ അക്ഷരവിന്യാസമുള്ള പദം തിരഞ്ഞെടുക്കുക", opts: ["حَكِيبَةٌ", "حَقِيبَةٌ", "عَقِيبَةٌ", "خَقِيبَةٌ"], ans: 1 },
+            { id: 15, ar: "اخْتَرِ الشَّاذَّ: (مَنْظُومَةٌ - قِصَّةٌ - حِوَارٌ - كِتَابٌ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് തിരഞ്ഞെടുക്കുക", opts: ["مَنْظُومَةٌ", "قِصَّةٌ", "حِوَارٌ", "كِتَابٌ"], ans: 3 },
+
+            // --- DAY 2 (Q16 - Q30) ---
+            { id: 16, ar: "اخْتَرْ غَيْرَ الْمُتَجَانِسِ: (أَخْضَرُ - أَكْبَرُ - أَحْمَرُ - أَزْرَقُ)", ml: "കൂട്ടത്തിൽ ചേരാത്തത് തിരഞ്ഞെടുക്കുക", opts: ["أَخْضَرُ", "أَكْبَرُ", "أَحْمَرُ", "أَزْرَقُ"], ans: 1 },
+            { id: 17, ar: "اكْتُبِ اسْمَ الشَّكْلِ الْهَنْدَسِي ( ⭕ ) ؟", ml: "വൃത്തത്തിന് (Circle) അറബിയിൽ എന്ത് പറയും?", opts: ["مُرَبَّعٌ", "مُثَلَّثٌ", "دَائِرَةٌ", "مُسْتَطِيلٌ"], ans: 2 },
+            { id: 18, ar: "اكْتُبْ ضِدَّ \"جَدِيد\"؟", ml: "'ജദീദ്' (പുതിയത്) എന്നതിന്റെ വിപരീതപദം എന്ത്?", opts: ["قَدِيمٌ", "كَبِيرٌ", "صَغِيرٌ", "جَمِيلٌ"], ans: 0 },
+            { id: 19, ar: "مَاءٌ ، جَمْعُهُ .........؟", ml: "'മാഅ്' (വെള്ളം) എന്നതിന്റെ ബഹുവചനം എന്ത്?", opts: ["أَمْوَاهٌ", "مِيَاهٌ", "مَائِيٌّ", "سَمَاءٌ"], ans: 1 },
+            { id: 20, ar: "مَا اسْمُ شَهْرِ \"أُغُسْطُس\" فِي اللُّغَةِ الْعَرَبِيَّةِ؟", ml: "ഓഗസ്റ്റ് മാസത്തിന്റെ അറബി/സുറിയാനി പേര് എന്ത്?", opts: ["تَمُّوز", "آب", "أَيْلُول", "أَيَّار"], ans: 1 },
+            { id: 21, ar: "اخْتَرْ صَحِيحًا مِنَ الْآتِيَةِ :", ml: "ശരിയായ പദം തിരഞ്ഞെടുക്കുക", opts: ["مِائَةٌ", "مِهَةٌ", "مِعَةٌ", "مِحَةٌ"], ans: 0 },
+            { id: 22, ar: "مَيِّزِ الشَّاذَّ: (التَّنُّورَةُ - الْإِزَارُ - الْغَسَّالَةُ - الْبَنْطَلُونُ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["التَّنُّورَةُ", "الْإِزَارُ", "الْغَسَّالَةُ", "الْبَنْطَلُونُ"], ans: 2 },
+            { id: 23, ar: "مَيِّزِ الشَّاذَّ: (السَّمَكُ - الضِّفْدِعُ - الزَّرَافَةُ - الْجَرَادُ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["السَّمَكُ", "الضِّفْدِعُ", "الزَّرَافَةُ", "الْجَرَادُ"], ans: 3 },
+            { id: 24, ar: "اكْتُبِ الْجَمْعَ لِكَلِمَةِ \"فَرْخْ\"؟", ml: "'ഫർഖ്' (പക്ഷിക്കുഞ്ഞ്) എന്നതിന്റെ ബഹുവചനം എന്ത്?", opts: ["فِرَاخٌ", "أَفْرَاخٌ", "فَرْخَاتٌ", "فُرُوخٌ"], ans: 1 },
+            { id: 25, ar: "مَا لَوْنُ الْغُرَابِ؟", ml: "കാക്കയുടെ നിറം എന്താണ്?", opts: ["أَبْيَضُ", "أَخْضَرُ", "أَسْوَدُ", "أَحْمَرُ"], ans: 2 },
+            { id: 26, ar: "اكْتُبِ اسْمَ الشَّكْلِ الْهَنْدَسِي ( 🔺 )؟", ml: "ത്രികോണത്തിന് (Triangle) അറബിയിൽ എന്ത് പറയും?", opts: ["دَائِرَةٌ", "مُثَلَّثٌ", "مُرَبَّعٌ", "نَجْمَةٌ"], ans: 1 },
+            { id: 27, ar: "الْمُحَامِي يَعْمَلُ فِي ......؟", ml: "അഭിഭാഷകൻ (Lawyer) എവിടെയാണ് ജോലി ചെയ്യുന്നത്?", opts: ["الْمُسْتَشْفَى", "الْمَدْرَسَةِ", "الْمَحْكَمَةِ", "الْمَطَارِ"], ans: 2 },
+            { id: 28, ar: "أَمَامَ × وَرَاءَ ، تَحْتَ × ......؟", ml: "'തഹ്ത' (താഴെ) എന്നതിന്റെ വിപരീതപദം എന്ത്?", opts: ["فَوْقَ", "يَمِينَ", "يَسَارَ", "بَيْنَ"], ans: 0 },
+            { id: 29, ar: "شَجَرَةٌ ، جَمْعُهَا ........ ؟", ml: "'ശജറത്ത്' (മരം) എന്നതിന്റെ ബഹുവചനം എന്ത്?", opts: ["شَجَرَاتٌ", "أَشْجَارٌ", "شُجَيْرَاتٌ", "مَشَاجِرُ"], ans: 1 },
+            { id: 30, ar: "مَا مُتَرَادِفُ \"بَيْت\"؟", ml: "'ബൈത്ത്' (വീട്) എന്നതിന്റെ പര്യായപദം എന്ത്?", opts: ["مَدْرَسَةٌ", "مَسْجِدٌ", "مَنْزِلٌ / دَارٌ", "دُكَّانٌ"], ans: 2 },
+
+            // --- DAY 3 (Q31 - Q45) ---
+            { id: 31, ar: "مَا هُوَ الشَّاذُّ : (مَوْزٌ - بَامِيَا - تُفَّاحٌ - عِنَبٌ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["مَوْزٌ", "بَامِيَا", "تُفَّاحٌ", "عِنَبٌ"], ans: 1 },
+            { id: 32, ar: "مَا اسْمُ هَذَا اللِّبَاسِ ( 👕 )؟", ml: "ഷർട്ടിന് അറബിയിൽ എന്ത് പറയും?", opts: ["بَنْطَلُونٌ", "قَمِيصٌ", "حِذَاءٌ", "قُبَّعَةٌ"], ans: 1 },
+            { id: 33, ar: "اكْتُبْ ضِدَّ \"مَسْرُور\"؟", ml: "'മസ്റൂർ' (സന്തോഷവാൻ) എന്നതിന്റെ വിപരീതപദം എന്ത്?", opts: ["فَرِحٌ", "سَعِيدٌ", "حَزِينٌ", "نَشِيطٌ"], ans: 2 },
+            { id: 34, ar: "عَرِّبْ كَلِمَةَ : DOCTOR", ml: "DOCTOR എന്നതിന്റെ അറബി പദം ഏത്?", opts: ["مُعَلِّمٌ", "طَبِيبٌ", "مُهَنْدِسٌ", "شُرْطِيٌّ"], ans: 1 },
+            { id: 35, ar: "مِنْ أَيْنَ نَحْصُلُ عَلَى الشَّتْلَاتِ وَالْحُبُوبِ ؟", ml: "തൈകളും വിത്തുകളും എവിടെ നിന്നാണ് ലഭിക്കുന്നത്?", opts: ["مَكْتَبُ الْبَرِيدِ", "مَكْتَبُ الزِّرَاعَةِ", "الْمُسْتَشْفَى", "الْمَكْتَبَةُ"], ans: 1 },
+            { id: 36, ar: "مُفْرَدُ كَلِمَةِ \"بَنَات\"؟", ml: "'ബനാത്ത്' (പെൺകുട്ടികൾ) എന്നതിന്റെ ഏകവചനം എന്ത്?", opts: ["وَلَدٌ", "بِنْتٌ", "أُخْتٌ", "أُمٌّ"], ans: 1 },
+            { id: 37, ar: "أَنَا حَيَوَانٌ صَغِيرٌ، عَلَى ظَهْرِي ثَلَاثَةُ خُطُوطٍ، مَنْ أَنَا ؟", ml: "മുതുകിൽ മൂന്ന് വരകളുള്ള ചെറിയ ജീവി ആരാണ്?", opts: ["أَرْنَبٌ", "قِطٌّ", "سِنْجَابٌ (അണ്ണാൻ)", "فَأْرٌ"], ans: 2 },
+            { id: 38, ar: "مَيِّزْ غَيْرَ الْمُتَجَانِسِ: (سَيَّارَةٌ ، حَافِلَةٌ ، شَاحِنَةٌ ، قِطَارٌ)", ml: "കൂട്ടത്തിൽ ചേരാത്തത് ഏത്?", opts: ["سَيَّارَةٌ", "حَافِلَةٌ", "شَاحِنَةٌ", "قِطَارٌ"], ans: 3 },
+            { id: 39, ar: "أَبْ = وَالِدٌ ، دَارٌ = مَنْزِلٌ ، أُمّ = ........", ml: "'ഉമ്മ്' എന്നതിന്റെ പര്യായപദം എന്ത്?", opts: ["أُخْتٌ", "وَالِدَةٌ", "جَدَّةٌ", "عَمَّةٌ"], ans: 1 },
+            { id: 40, ar: "مَنْ هُوَ شَاعِرُ النِّيلِ؟", ml: "'നൈലിന്റെ കവി' എന്നറിയപ്പെടുന്നത് ആരാണ്?", opts: ["أَحْمَدُ شَوْقِي", "حَافِظُ إِبْرَاهِيم", "نَجِيبُ مَحْفُوظ", "طَهَ حُسَيْن"], ans: 1 },
+            { id: 41, ar: "عَرِّبْ : Drone", ml: "Drone എന്നതിന്റെ അറബി പദം ഏത്?", opts: ["طَائِرَةٌ مُسَيَّرَةٌ", "سَيَّارَةٌ", "دَرَّاجَةٌ", "سَفِينَةٌ"], ans: 0 },
+            { id: 42, ar: "عَرِّبْ : NURSE", ml: "NURSE എന്നതിന്റെ അറബി പദം ഏത്?", opts: ["طَبِيبَةٌ", "مُمَرِّضَةٌ", "مُعَلِّمَةٌ", "خَيَّاطَةٌ"], ans: 1 },
+            { id: 43, ar: "عَرِّبْ : WHEEL CHAIR", ml: "വീൽചെയറിന് അറബിയിൽ എന്ത് പറയും?", opts: ["كُرْسِيٌّ مُتَحَرِّكٌ", "مَكْتَبٌ", "سَرِيرٌ", "طَاوِلَةٌ"], ans: 0 },
+            { id: 44, ar: "مَا الْحَيَوَانُ الْمُلَقَّبُ بِـ \"سَفِينَةِ الصَّحْرَاءِ\"؟", ml: "'മരുഭൂമിയിലെ കപ്പൽ' എന്നറിയപ്പെടുന്ന ജീവി ഏത്?", opts: ["الْحِصَانُ", "الْجَمَلُ", "الْفِيلُ", "الْأَسَدُ"], ans: 1 },
+            { id: 45, ar: "مَسْكَنُ الدَّجَاجَةِ؟", ml: "കോഴിയുടെ വാസസ്ഥലത്തിന് എന്ത് പറയും? (തിരുത്തിയ ഉത്തരം)", opts: ["عُشٌّ", "قُنٌّ", "جُحْرٌ", "عَرِينٌ"], ans: 1 },
+
+            // --- DAY 4 (Q46 - Q60) ---
+            { id: 46, ar: "عَرِّبْ : PHARMACY", ml: "PHARMACY എന്നതിന്റെ അറബി പദം ഏത്?", opts: ["مُسْتَشْفَى", "صَيْدَلِيَّةٌ", "مَدْرَسَةٌ", "مَطْعَمٌ"], ans: 1 },
+            { id: 47, ar: "مَنْ أَوَّلُ أَدِيبٍ عَرَبِيٍّ فَازَ بِجَائِزَةِ نُوبَلْ فِي الْأَدَبِ الْعَرَبِيِّ ؟", ml: "സാഹിത്യത്തിനുള്ള നോബൽ സമ്മാനം നേടിയ ആദ്യ അറബ് സാഹിത്യകാരൻ?", opts: ["نَجِيبُ مَحْفُوظ", "جُبْرَان خَلِيل جُبْرَان", "تَوْفِيقُ الْحَكِيم", "مَحْمُود دَرْوِيش"], ans: 0 },
+            { id: 48, ar: "مَا الْيَوْمُ الَّذِي بَيْنَ يَوْمِ الْخَمِيسِ وَيَوْمِ السَّبْتِ؟", ml: "വ്യാഴാഴ്ചയ്ക്കും ശനിയാഴ്ചയ്ക്കും ഇടയിലുള്ള ദിവസം ഏത്?", opts: ["يَوْمُ الْأَحَدِ", "يَوْمُ الْجُمُعَةِ", "يَوْمُ الثُّلَاثَاءِ", "يَوْمُ الْإِثْنَيْنِ"], ans: 1 },
+            { id: 49, ar: "صَبَاحُ الْخَيْرِ فِي الْإِنْجِلِيزِيَّةِ ؟", ml: "'സ്വബാഹുൽ ഖൈർ' എന്നതിന്റെ ഇംഗ്ലീഷ് എന്ത്?", opts: ["Good Night", "Good Afternoon", "Good Morning", "Good Evening"], ans: 2 },
+            { id: 50, ar: "عَرِّبْ : INJECTION", ml: "INJECTION (കുത്തിവെപ്പ്) എന്നതിന്റെ അറബി പദം?", opts: ["دَوَاءٌ", "حُقْنَةٌ", "قَارُورَةٌ", "مِقَصٌّ"], ans: 1 },
+            { id: 51, ar: "عَرِّبْ : Robot", ml: "റോബോട്ടിന് അറബിയിൽ എന്ത് പറയും?", opts: ["حَاسُوبٌ", "إِنْسَالَةٌ", "هَاتِفٌ", "تِلْفَازٌ"], ans: 1 },
+            { id: 52, ar: "مِنْ أَيْنَ نَحْصُلُ عَلَى خِدْمَةِ الطَّبِيبِ ؟", ml: "ഡോക്ടറുടെ സേവനം നമുക്ക് എവിടെ നിന്നാണ് ലഭിക്കുന്നത്?", opts: ["مُسْتَشْفَى", "مَكْتَبُ الْبَرِيدِ", "الْمَطَارُ", "السُّوقُ"], ans: 0 },
+            { id: 53, ar: "مَا جَمْعُ كَلِمَةِ \"غُرَاب\"؟", ml: "'ഗുറാബ്' (കാക്ക) എന്നതിന്റെ ബഹുവചനം എന്ത്?", opts: ["غِرْبَانٌ", "غُرَابَاتٌ", "أَغْرِبَةٌ", "مَغَارِبُ"], ans: 0 },
+            { id: 54, ar: "يَوْمٌ بَيْنَ يَوْمِ الْأَرْبِعَاءِ وَيَوْمِ الْجُمُعَةِ؟", ml: "ബുധനാഴ്ചയ്ക്കും വെള്ളിയാഴ്ചയ്ക്കും ഇടയിലുള്ള ദിവസം?", opts: ["يَوْمُ السَّبْتِ", "يَوْمُ الْخَمِيسِ", "يَوْمُ الثُّلَاثَاءِ", "يَوْمُ الْأَحَدِ"], ans: 1 },
+            { id: 55, ar: "الطَّبِيبُ يَعْمَلُ فِي ........ ؟", ml: "ഡോക്ടർ എവിടെയാണ് ജോലി ചെയ്യുന്നത്?", opts: ["الْمُسْتَشْفَى", "الْمَزْرَعَةِ", "الْمَصْنَعِ", "الْمَخْبَزِ"], ans: 0 },
+            { id: 56, ar: "مَيِّزِ الْفِعْلَ الْمُضَارِعَ: (كَتَبَ ، جَلَسَ ، يَقْرَأُ ، شَرِبَ)", ml: "വർത്തമാനകാല ക്രിയ (فعل مضارع) കണ്ടെത്തുക", opts: ["كَتَبَ", "جَلَسَ", "يَقْرَأُ", "شَرِبَ"], ans: 2 },
+            { id: 57, ar: "مُؤَنَّثُ \"عَمّ\"؟", ml: "'അമ്മ്' (പിതൃസഹോദരൻ) എന്നതിന്റെ സ്ത്രീലിംഗം എന്ത്?", opts: ["خَالَةٌ", "عَمَّةٌ", "جَدَّةٌ", "أُخْتٌ"], ans: 1 },
+            { id: 58, ar: "مَيِّزِ الْفِعْلَ الْمَاضِي: (كَتَبَ ، يَكْتُبُ ، أَكْتُبُ ، لَا تَكْتُبْ)", ml: "ഭൂതകാല ക്രിയ (فعل ماضي) കണ്ടെത്തുക", opts: ["كَتَبَ", "يَكْتُبُ", "أَكْتُبُ", "لَا تَكْتُبْ"], ans: 0 },
+            { id: 59, ar: "مَيِّزِ الشَّاذَّ: (سَاعَةٌ - دَقِيقَةٌ - ثَانِيَةٌ - بَاحَةٌ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["سَاعَةٌ", "دَقِيقَةٌ", "ثَانِيَةٌ", "بَاحَةٌ"], ans: 3 },
+            { id: 60, ar: "عَرِّبْ : SCHOOL OFFICE", ml: "സ്കൂൾ ഓഫീസിന് അറബിയിൽ എന്ത് പറയും?", opts: ["غُرْفَةُ الصَّفِّ", "مَكْتَبُ الْمَدْرَسَةِ", "مَكْتَبُ الْبَرِيدِ", "سَاحَةُ الْمَدْرَسَةِ"], ans: 1 },
+
+            // --- DAY 5 (Q61 - Q75) ---
+            { id: 61, ar: "مَاذَا فِي الْمَكْتَبَةِ (LIBRARY)؟", ml: "ലൈബ്രറിയിൽ എന്താണ് ഉള്ളത്?", opts: ["كُتُبٌ", "أَطْعِمَةٌ", "سَيَّارَاتٌ", "أَلْعَابٌ"], ans: 0 },
+            { id: 62, ar: "طَعَامٌ يُؤْكَلُ فِي الصَّبَاحِ ؟", ml: "രാവിലെ കഴിക്കുന്ന ഭക്ഷണത്തിന് എന്ത് പറയും?", opts: ["الْغَدَاءُ", "الْعَشَاءُ", "الْفَطُورُ", "الْحَلْوَى"], ans: 2 },
+            { id: 63, ar: "لَوْنُ الْغُرَابِ أَسْوَدُ ، لَوْنُ اللَّقْلَقِ .......؟", ml: "കാക്കയുടെ നിറം കറുപ്പാണ്, കൊക്കിന്റെ നിറം എന്താണ്?", opts: ["أَحْمَرُ", "أَبْيَضُ", "أَصْفَرُ", "أَزْرَقُ"], ans: 1 },
+            { id: 64, ar: "اكْتُبِ الْجَمْعَ لِكَلِمَةِ \"يَعْسُوب\"؟", ml: "'യഅ്സൂബ്' (തുമ്പി) എന്നതിന്റെ ബഹുവചനം എന്ത്?", opts: ["يَعْسُوبَاتٌ", "يَعَاسِيبُ", "عَسَابِيبُ", "يَعَاسِبُ"], ans: 1 },
+            { id: 65, ar: "عُضْوُ الْمَجْلِسِ التَّشْرِيعِيِّ فِي الْإِنْجِلِيزِيَّةِ ؟", ml: "'ഉള്വുൽ മജ്‌ലിസിത്തശ്‌രീഇയ്യ്' എന്നതിന്റെ ഇംഗ്ലീഷ് ചുരുക്കപ്പേര്?", opts: ["MP", "MLA", "CM", "PM"], ans: 1 },
+            { id: 66, ar: "اخْتَرِ الصَّحِيحَ:", ml: "ശരിയായ രൂപം തിരഞ്ഞെടുക്കുക", opts: ["السَّلَامُ عَلَيْكُمْ", "أَسَّلَامُ عَلَيْكُمْ", "السَّلَامُ أَلَيْكُمْ", "الصَّلَامُ عَلَيْكُمْ"], ans: 0 },
+            { id: 67, ar: "اخْتَرْ حَرْفَ الْحَلْقِ مِنَ الْآتِيَةِ : (ب - ك - ق - خ)", ml: "തൊണ്ടയിൽ നിന്ന് ഉച്ചരിക്കുന്ന അക്ഷരം (حرف الحلق) ഏത്?", opts: ["ب", "ك", "ق", "خ"], ans: 3 },
+            { id: 68, ar: "فِي ........ سَبْعَةُ أَيَّامٍ:", ml: "ഏതിലാണ് ഏഴ് ദിവസങ്ങൾ ഉള്ളത്?", opts: ["الشَّهْرِ", "السَّنَةِ", "الْأُسْبُوعِ", "الْيَوْمِ"], ans: 2 },
+            { id: 69, ar: "مَيِّزِ الشَّاذَّ: (جَرَّارٌ - حَفَّارَةٌ - حَافِلَةٌ - جِي سِي بِي)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["جَرَّارٌ", "حَفَّارَةٌ", "حَافِلَةٌ", "جِي سِي بِي"], ans: 2 },
+            { id: 70, ar: "عَرِّبْ : School Leader", ml: "സ്കൂൾ ലീഡർക്ക് അറബിയിൽ എന്ത് പറയും?", opts: ["عَرِيفُ الْمَدْرَسَةِ", "مُدِيرُ الْمَدْرَسَةِ", "حَارِسُ الْمَدْرَسَةِ", "طَالِبُ الْمَدْرَسَةِ"], ans: 0 },
+            { id: 71, ar: "أَبْ - أُمّ ، جَدٌّ - جَدَّةٌ ، أَخٌ - ........", ml: "'അഖ്' (സഹോദരൻ) എന്നതിന്റെ ജോഡി ഏത്?", opts: ["بِنْتٌ", "أُخْتٌ", "عَمَّةٌ", "خَالَةٌ"], ans: 1 },
+            { id: 72, ar: "مَيِّزِ الشَّاذَّ: (فِكْرَةُ الْيَوْمِ - انْتَبِهْ - تَعَهُّدٌ - طَرْدٌ)", ml: "അസംബ്ലിയുമായി ബന്ധമില്ലാത്ത പദം ഏത്?", opts: ["فِكْرَةُ الْيَوْمِ", "انْتَبِهْ", "تَعَهُّدٌ", "طَرْدٌ"], ans: 3 },
+            { id: 73, ar: "طَبِيبٌ - مُسْتَشْفَى ، شُرْطِيٌّ - مَخْفَرُ الشُّرْطَةِ ، صَيْدَلِيٌّ - ........ ؟", ml: "ഫാർമസിസ്റ്റ് (صَيْدَلِيٌّ) എവിടെയാണ് ജോലി ചെയ്യുന്നത്?", opts: ["صَيْدَلِيَّةٌ", "مَدْرَسَةٌ", "مَحْكَمَةٌ", "مَطَارٌ"], ans: 0 },
+            { id: 74, ar: "اكْتُبْ ضِدَّ كَلِمَةِ \"بَعِيد\"؟", ml: "'ബഈദ്' (ദൂരെ) എന്നതിന്റെ വിപരീതപദം എന്ത്?", opts: ["طَوِيلٌ", "قَرِيبٌ", "وَاسِعٌ", "كَبِيرٌ"], ans: 1 },
+            { id: 75, ar: "\"طَابُورُ الصَّبَاحِ\" فِي الْإِنْجِلِيزِيَّةِ ؟", ml: "'ത്വാബൂറുസ്സ്വബാഹ്' എന്നതിന്റെ ഇംഗ്ലീഷ് എന്ത്?", opts: ["Morning Assembly", "Evening Class", "Sports Day", "Lunch Break"], ans: 0 },
+
+            // --- DAY 6 (Q76 - Q90) ---
+            { id: 76, ar: "مَيِّزِ الشَّاذَّ: (طَائِرَةٌ مُسَيَّرَةٌ - إِنْسَالَةٌ - جَرِيدَةٌ - بَرِيدٌ إِلِكْتُرُونِيٌّ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["طَائِرَةٌ مُسَيَّرَةٌ", "إِنْسَالَةٌ", "جَرِيدَةٌ", "بَرِيدٌ إِلِكْتُرُونِيٌّ"], ans: 2 },
+            { id: 77, ar: "مَيِّزِ الْاِسْمَ: (أَكَلَ ، أَرْسَلَ ، أَحْمَدُ ، أَجَابَ)", ml: "നാമപദം (اسم) കണ്ടെത്തുക", opts: ["أَكَلَ", "أَرْسَلَ", "أَحْمَدُ", "أَجَابَ"], ans: 2 },
+            { id: 78, ar: "مُتَرَادِفُ \"دَارِس\"؟", ml: "'ദാരിസ്' (പഠിതാവ്) എന്നതിന്റെ പര്യായപദം എന്ത്?", opts: ["مُعَلِّمٌ", "طَالِبٌ", "مُدِيرٌ", "عَالِمٌ"], ans: 1 },
+            { id: 79, ar: "اكْتُبِ الْجَمْعَ لِكَلِمَةِ \"حَدِيقَة\"؟", ml: "'ഹദീഖത്ത്' (പൂന്തോട്ടം) എന്നതിന്റെ ബഹുവചനം എന്ത്?", opts: ["حَدِيقَاتٌ", "حَدَائِقُ", "أَحْدَاقٌ", "حُدُوقٌ"], ans: 1 },
+            { id: 80, ar: "اخْتَرِ الصَّحِيحَ:", ml: "'ദാഹമുള്ളവൻ' എന്നതിന്റെ ശരിയായ അറബി പദം", opts: ["عَطْشَانُ", "عَتْشَانُ", "عَدْشَانُ", "أَطْشَانُ"], ans: 0 },
+            { id: 81, ar: "مَسْكَنُ بُوقِير (വേഴാമ്പലിന്റെ കൂട്) ؟", ml: "വേഴാമ്പലിന്റെ വാസസ്ഥലത്തിന് എന്ത് പറയും?", opts: ["قُنٌّ", "تَجْوِيفٌ (മരപ്പൊത്ത്)", "عَرِينٌ", "حَظِيرَةٌ"], ans: 1 },
+            { id: 82, ar: "مَنْ يَخِيطُ الْمَلَابِسَ .......؟", ml: "വസ്ത്രങ്ങൾ തുന്നുന്ന ആൾ ആരാണ്?", opts: ["النَّجَّارُ", "الْخَيَّاطُ", "الْحَدَّادُ", "الْخَبَّازُ"], ans: 1 },
+            { id: 83, ar: "أُكْتُبْ وَقْتًا فِي الْعَرَبِيَّةِ (10:00) ؟", ml: "10 മണി എന്നതിന് അറബിയിൽ എന്ത് പറയും?", opts: ["السَّاعَةُ الْعَاشِرَةُ", "السَّاعَةُ الْخَامِسَةُ", "السَّاعَةُ السَّابِعَةُ", "السَّاعَةُ التَّاسِعَةُ"], ans: 0 },
+            { id: 84, ar: "\"مَخْفَرُ الشُّرْطَةِ\" فِي الْإِنْجِلِيزِيَّة ؟", ml: "'മഖ്ഫറുശ്ശുർത്ത്വ' എന്നതിന്റെ ഇംഗ്ലീഷ് എന്ത്?", opts: ["Fire Station", "Police Station", "Railway Station", "Bus Station"], ans: 1 },
+            { id: 85, ar: "عَرِّبْ : Textiles Shop", ml: "തുണിക്കടയ്ക്ക് അറബിയിൽ എന്ത് പറയും?", opts: ["مَحَلُّ الْأَقْمِشَةِ", "مَحَلُّ الْفَوَاكِهِ", "مَحَلُّ الْأَلْعَابِ", "مَحَلُّ الْكُتُبِ"], ans: 0 },
+            { id: 86, ar: "عَرِّبْ : Bottle", ml: "കുപ്പിക്ക് അറബിയിൽ എന്ത് പറയും?", opts: ["كُوبٌ", "قَارُورَةٌ", "صَحْنٌ", "مِلْعَقَةٌ"], ans: 1 },
+            { id: 87, ar: "عَرِّبْ : Straw", ml: "സ്ട്രോയ്ക്ക് (Straw) അറബിയിൽ എന്ത് പറയും?", opts: ["مَاصَّةٌ", "قَلَمٌ", "مِسْطَرَةٌ", "مِمْحَاةٌ"], ans: 0 },
+            { id: 88, ar: "مَا هُوَ الشَّاذُّ: (فِلَاحَةُ الْمَطْبَخِ - مُزَارِعٌ - بُذُورٌ - كُرَةُ الْقَدَمِ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["فِلَاحَةُ الْمَطْبَخِ", "مُزَارِعٌ", "بُذُورٌ", "كُرَةُ الْقَدَمِ"], ans: 3 },
+            { id: 89, ar: "مَيِّزْ غَيْرَ الْمُتَجَانِسِ : (كُرَةُ الطَّائِرَةِ / كُرَةُ الْقَدَمِ / كُرَةُ السَّلَّةِ / إِنْسَالَةٌ)", ml: "കൂട്ടത്തിൽ ചേരാത്തത് ഏത്?", opts: ["كُرَةُ الطَّائِرَةِ", "كُرَةُ الْقَدَمِ", "كُرَةُ السَّلَّةِ", "إِنْسَالَةٌ"], ans: 3 },
+            { id: 90, ar: "مَيِّزِ الشَّاذَّ: (بَحْرٌ / بِئْرٌ / نَهْرٌ / شَهْرٌ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്?", opts: ["بَحْرٌ", "بِئْرٌ", "نَهْرٌ", "شَهْرٌ"], ans: 3 },
+
+            // --- DAY 7 (Q91 - Q105) ---
+            { id: 91, ar: "اكْتُبْ هَذِهِ الرُّوبِيَّةَ فِي الْعَرَبِيَّةِ (٥٠ رُوبِيَّة)؟", ml: "50 രൂപ എന്നതിന് അറബിയിൽ എന്ത് പറയും?", opts: ["عِشْرُونَ رُوبِيَّةً", "خَمْسُونَ رُوبِيَّةً", "مِائَةُ رُوبِيَّةٍ", "عَشْرُ رُوبِيَّاتٍ"], ans: 1 },
+            { id: 92, ar: "مَيِّزِ الشَّاذَّ: (تَعْلِيقٌ / إِعْجَابٌ / إِرْسَالٌ / عُنْوَانٌ)", ml: "സോഷ്യൽ മീഡിയയുമായി ബന്ധമില്ലാത്തത് ഏത്?", opts: ["تَعْلِيقٌ", "إِعْجَابٌ", "إِرْسَالٌ", "عُنْوَانٌ"], ans: 3 },
+            { id: 93, ar: "عَرِّبْ : Panchayath President", ml: "പഞ്ചായത്ത് പ്രസിഡന്റിന് അറബിയിൽ എന്ത് പറയും?", opts: ["رَئِيسُ الْمَجْلِسِ الْقَرَوِيِّ", "رَئِيسُ الْوُزَرَاءِ", "رَئِيسُ الْجُمْهُورِيَّةِ", "مُدِيرُ الْمَدْرَسَةِ"], ans: 0 },
+            { id: 94, ar: "مَنْ يُعْرَفُ بِـ \"غَانْدِي كِيرَالَام\"؟", ml: "'കേരള ഗാന്ധി' എന്നറിയപ്പെടുന്നത് ആരാണ്?", opts: ["كِي كِيلَابَّان (കെ. കേളപ്പൻ)", "أَيَّنْكالِي", "سِرِي نَارَايَانَا غُورُو", "مَنَّتْ بَادْمَنَابْهَان"], ans: 0 },
+            { id: 95, ar: "فِي أَيِّ يَوْمٍ يُحْتَفَلُ بِيَوْمِ الِاسْتِقْلَالِ؟", ml: "ഇന്ത്യൻ സ്വാതന്ത്ര്യദിനം എന്നാണ് ആഘോഷിക്കുന്നത്?", opts: ["٢٦ يَنَايِر", "١٥ أَغُسْطُس", "٢ أُكْتُوبَر", "١٤ نُوفَمْبِر"], ans: 1 },
+            { id: 96, ar: "أَيْنَ يَقَعُ الْبَرْلَمَانُ الْهِنْدِيُّ ؟", ml: "ഇന്ത്യൻ പാർലമെന്റ് എവിടെയാണ് സ്ഥിതി ചെയ്യുന്നത്?", opts: ["مُومْبَاي", "نِيُودِلْهِي", "كُولْكَاتَا", "تْشِينَاي"], ans: 1 },
+            { id: 97, ar: "مَا هِيَ الْقِبْلَةُ الْأُولَى لِلْمُسْلِمِينَ؟", ml: "മുസ്‌ലിംകളുടെ ആദ്യത്തെ ഖിബ്‌ല ഏതായിരുന്നു?", opts: ["الْمَسْجِدُ النَّبَوِيُّ", "بَيْتُ الْمَقْدِسِ", "مَسْجِدُ قُبَاء", "جَبَلُ النُّور"], ans: 1 },
+            { id: 98, ar: "مَا هِيَ عَاصِمَةُ الْهِنْدِ؟", ml: "ഇന്ത്യയുടെ തലസ്ഥാനം ഏതാണ്?", opts: ["نِيُودِلْهِي", "مُومْبَاي", "بَنْغَالُور", "حَيْدَرْ آبَاد"], ans: 0 },
+            { id: 99, ar: "عِيدُ الْأَضْحَى فِي شَهْرِ ........ ؟", ml: "ബലിപെരുന്നാൾ (ഈദുൽ അള്ഹ) ഏത് മാസത്തിലാണ്?", opts: ["رَمَضَان", "شَوَّال", "ذِي الْحِجَّةِ", "مُحَرَّم"], ans: 2 },
+            { id: 100, ar: "أَوَّلُ وَزِيرِ التَّرْبِيَةِ وَالتَّعْلِيمِ فِي الْهِنْدِ ؟", ml: "സ്വതന്ത്ര ഇന്ത്യയിലെ ആദ്യത്തെ വിദ്യാഭ്യാസ മന്ത്രി ആര്?", opts: ["جَوَاهَرْ لَال نَهْرُو", "أَبُو الْكَلَامِ آزَاد", "سَرْدَار بَاتِيل", "رَاجِينْدْرَا بَرَسَاد"], ans: 1 },
+            { id: 101, ar: "مَا هُوَ الْيَوْمُ الْعَالَمِيُّ لِلُّغَةِ الْعَرَبِيَّةِ؟", ml: "ലോക അറബി ഭാഷാ ദിനം എന്നാണ്?", opts: ["١٨ دِيسَمْبِر", "٥ سِبْتَمْبِر", "١٤ نُوفَمْبِر", "٢١ فَبْرَايِر"], ans: 0 },
+            { id: 102, ar: "مَا الِاسْمُ الْقَدِيمُ لِلْمَدِينَةِ الْمُنَوَّرَةِ؟", ml: "മദീനയുടെ പഴയ പേര് എന്തായിരുന്നു?", opts: ["مَكَّة", "يَثْرِبُ", "الطَّائِف", "بَدْر"], ans: 1 },
+            { id: 103, ar: "الْيَوْمُ الْعَالَمِيُّ لِلْمُعَلِّمِينَ ؟", ml: "ലോക അധ്യാപക ദിനം എന്നാണ്?", opts: ["٥ سِبْتَمْبِر", "٥ أُكْتُوبَر", "١٤ نُوفَمْبِر", "١٩ يُونِيُو"], ans: 1 },
+            { id: 104, ar: "الْيَوْمُ الْعَالَمِيُّ لِمُكَافَحَةِ الْمُخَدِّرَاتِ ؟", ml: "ലോക ലഹരി വിരുദ്ധ ദിനം എന്നാണ്?", opts: ["٢٦ يُونِيُو", "٥ يُونِيُو", "٧ إِبْرِيل", "٢٢ مَارِس"], ans: 0 },
+            { id: 105, ar: "عَاصِمَةُ قَطَرَ ؟", ml: "ഖത്തറിന്റെ തലസ്ഥാനം ഏതാണ്?", opts: ["أَبُو ظَبِي", "الدَّوْحَةُ", "الرِّيَاض", "الْمَنَامَة"], ans: 1 },
+
+            // --- DAY 8 (Q106 - Q120) ---
+            { id: 106, ar: "يَوْمُ الشُّهَدَاءِ فِي الْهِنْدِ؟", ml: "ഇന്ത്യയിൽ രക്തസാക്ഷി ദിനം എന്നാണ്?", opts: ["٣٠ يَنَايِر", "١٥ أَغُسْطُس", "٢ أُكْتُوبَر", "٢٦ يَنَايِر"], ans: 0 },
+            { id: 107, ar: "مَنْ بَنَى \"تَاج مَحَل\"؟", ml: "താജ്മഹൽ നിർമ്മിച്ചത് ആരാണ്?", opts: ["أَكْبَر", "الْمَلِكُ شَاهُ جَهَان", "بَابُر", "أَوْرَنْك زِيب"], ans: 1 },
+            { id: 108, ar: "أَيْنَ يَقَعُ الْمَسْجِدُ الْأَقْصَى؟", ml: "മസ്ജിദുൽ അഖ്സ എവിടെയാണ് സ്ഥിതി ചെയ്യുന്നത്?", opts: ["فِي السُّعُودِيَّةِ", "فِي فِلَسْطِينَ", "فِي مِصْرَ", "فِي الْعِرَاقِ"], ans: 1 },
+            { id: 109, ar: "مَنْ أَلَّفَ نَشِيدَ وَطَنِنَا (الوطني) ؟", ml: "നമ്മുടെ ദേശീയ ഗാനം രചിച്ചത് ആരാണ്?", opts: ["بَنْكِيم تْشَانْدْرَا", "رَابِينْدَرَانَات طَاغُور", "مُحَمَّد إِقْبَال", "سَارُوجِينِي نَايْدُو"], ans: 1 },
+            { id: 110, ar: "مَنْ هُوَ أَوَّلُ رَئِيسِ الْوُزَرَاءِ الْمُسْلِمِ لِوِلَايَةِ كِيرَالَام ؟", ml: "കേരളത്തിലെ ആദ്യത്തെ മുസ്‌ലിം മുഖ്യമന്ത്രി ആരാണ്?", opts: ["سِي إِيتْش مُحَمَّد كُويَا", "إِي إِمْ إِسْ", "كِي كَرُونَاكَرَان", "أَي كِي أَنْتُونِي"], ans: 0 },
+            { id: 111, ar: "مَا هِيَ عُمْلَةُ الْهِنْدِ؟", ml: "ഇന്ത്യയുടെ നാണയം ഏതാണ്?", opts: ["دِينَارٌ", "دِرْهَمٌ", "رُوبِيَّةٌ", "دُولَارٌ"], ans: 2 },
+            { id: 112, ar: "يَوْمُ مِيلَادِ جَوَاهَرْ لَال نَهْرُو ؟", ml: "ജവഹർലാൽ നെഹ്‌റുവിന്റെ ജന്മദിനം എന്നാണ്?", opts: ["٢ أُكْتُوبَر", "١٤ نُوفَمْبِر", "٥ سِبْتَمْبِر", "١٥ أَغُسْطُس"], ans: 1 },
+            { id: 113, ar: "مَنْ يُعْرَفُ بِـ \"إِمَامِ الْهِنْدِ\"؟", ml: "'ഇമാമുൽ ഹിന്ദ്' എന്നറിയപ്പെടുന്നത് ആരാണ്?", opts: ["أَبُو الْكَلَامِ آزَاد", "مُحَمَّد عَلِي جَوْهَر", "زَاكِر حُسَيْن", "عَبْدُ الْكَلَام"], ans: 0 },
+            { id: 114, ar: "مَنْ كَانَ أَوَّلَ رَئِيسٍ لِلْهِنْدِ الْمُسْتَقِلَّةِ ؟", ml: "സ്വതന്ത്ര ഇന്ത്യയുടെ ആദ്യത്തെ രാഷ്ട്രപതി ആരായിരുന്നു?", opts: ["الدُّكْتُور رَاجِينْدْرَا بَرَسَاد", "رَادْهَا كِرِيشْنَان", "زَاكِر حُسَيْن", "فِي فِي غِيرِي"], ans: 0 },
+            { id: 115, ar: "كَمْ وَقْتًا لِغِنَاءِ النَّشِيدِ الْوَطَنِيِّ؟", ml: "ദേശീയ ഗാനം ആലപിക്കാൻ എടുക്കുന്ന സമയം എത്ര?", opts: ["٤٢ ثَانِيَةً", "٥٢ ثَانِيَةً", "٦٠ ثَانِيَةً", "٣٠ ثَانِيَةً"], ans: 1 },
+            { id: 116, ar: "مَنْ أَصْدَرَ جَرِيدَةَ \"الْأَمِين\"؟", ml: "'അൽ-അമീൻ' പത്രം ആരംഭിച്ചത് ആരാണ്?", opts: ["مُحَمَّد عَبْدُ الرَّحْمَنِ صَاحِب", "وَكَّم عَبْدُ الْقَادِر", "سِي إِيتْش مُحَمَّد كُويَا", "كِي كِيلَابَّان"], ans: 0 },
+            { id: 117, ar: "مِنْ أَيْنَ بَدَأَ غَانْدِي مَسِيرَةَ دَانْدِي ؟", ml: "ഗാന്ധിജി ദണ്ഡിയാത്ര ആരംഭിച്ചത് എവിടെ നിന്നാണ്?", opts: ["سَابَرْمَتِي", "بُورْبَنْدَر", "دِلْهِي", "مُومْبَاي"], ans: 0 },
+            { id: 118, ar: "فِي أَيِّ قَارَّةٍ تَقَعُ الْهِنْدُ ؟", ml: "ഇന്ത്യ ഏത് വൻകരയിലാണ് സ്ഥിതി ചെയ്യുന്നത്?", opts: ["أُورُوبَّا", "أَفْرِيقِيَا", "آسِيَا", "أُسْتُرَالِيَا"], ans: 2 },
+            { id: 119, ar: "مَا أَطْوَلُ بُحَيْرَةٍ فِي الْهِنْدِ ؟", ml: "ഇന്ത്യയിലെ ഏറ്റവും നീളം കൂടിയ കായൽ ഏതാണ്?", opts: ["بُحَيْرَةُ فِيمْبَانَاد (വേമ്പനാട്ട്)", "بُحَيْرَةُ أَشْتَمُودِي", "بُحَيْرَةُ دَال", "بُحَيْرَةُ شِيلْكَا"], ans: 0 },
+            { id: 120, ar: "مَتَى يُحْتَفَلُ بِالْيَوْمِ الْعَالَمِيِّ لِلسُّكَّانِ ؟", ml: "ലോക ജനസംഖ്യാ ദിനം എന്നാണ്?", opts: ["١١ يُولِيُو", "٥ يُونِيُو", "١ مَايُو", "٨ مَارِس"], ans: 0 },
+
+            // --- DAY 9 (Q121 - Q135) ---
+            { id: 121, ar: "مَتَى يُحْتَفَلُ بِيَوْمِ الْقِرَاءَةِ؟", ml: "വായനാദിനം ആഘോഷിക്കുന്നത് എന്നാണ്?", opts: ["١٩ يُونِيُو (ജൂൺ 19)", "٥ يُونِيُو", "١٤ نُوفَمْبِر", "٥ سِبْتَمْبِر"], ans: 0 },
+            { id: 122, ar: "مَا هُوَ أَوَّلُ مُعْجَمٍ فِي اللُّغَةِ الْعَرَبِيَّةِ؟", ml: "അറബി ഭാഷയിലെ ആദ്യത്തെ നിഘണ്ടു ഏതാണ്?", opts: ["الْقَامُوسُ الْمُحِيطُ", "كِتَابُ الْعَيْنِ", "لِسَانُ الْعَرَبِ", "الْمُنْجِدُ"], ans: 1 },
+            { id: 123, ar: "مَا هِيَ أَوَّلُ جَرِيدَةٍ فِي اللُّغَةِ الْعَرَبِيَّةِ؟", ml: "അറബി ഭാഷയിലെ ആദ്യത്തെ പത്രം ഏതാണ്?", opts: ["الْأَهْرَامُ", "الْوَقَائِعُ الْمِصْرِيَّةُ", "الْحَيَاةُ", "الشَّرْقُ الْأَوْسَطُ"], ans: 1 },
+            { id: 124, ar: "الْيَوْمُ الْعَالَمِيُّ لِلصِّحَّةِ؟", ml: "ലോക ആരോഗ്യ ദിനം എന്നാണ്?", opts: ["٧ إِبْرِيل (ഏപ്രിൽ 7)", "٥ يُونِيُو", "١٠ دِيسَمْبِر", "٢٢ مَارِس"], ans: 0 },
+            { id: 125, ar: "مَنْ هُوَ وَزِيرُ التَّرْبِيَةِ وَالتَّعْلِيمِ فِي كِيرَالَام حَالِيًّا ؟", ml: "നിലവിലെ കേരള വിദ്യാഭ്യാസ മന്ത്രി ആരാണ്? (തിരുത്തിയ ഉത്തരം)", opts: ["فِي. شِيفَانْكُوتِي (വി. ശിവൻകുട്ടി)", "بِينَارَاي فِيجَايَان", "فِينَا جُورْج", "كِي رَاجَان"], ans: 0 },
+            { id: 126, ar: "مَا هِيَ أَكْبَرُ مُقَاطَعَةٍ فِي كِيرَالَام (مِسَاحَةً)؟", ml: "വിസ്തീർണ്ണത്തിൽ കേരളത്തിലെ ഏറ്റവും വലിയ ജില്ല ഏത്?", opts: ["بَالَاكَاد", "إِيدُوكِي (ഇടുക്കി)", "مَلَابُورَم", "كُوزِيكُود"], ans: 1 },
+            { id: 127, ar: "مَنْ يُلَقَّبُ بِـ \"رَجُلِ الصَّارُوخ\"؟", ml: "'മിസൈൽ മാൻ ഓഫ് ഇന്ത്യ' എന്നറിയപ്പെടുന്നത് ആര്?", opts: ["الدُّكْتُور أَيْ بِي جِي عَبْدُ الْكَلَام", "سِي فِي رَامَان", "هُومِي بَابَا", "فِيكْرَم سَارَابْهَاي"], ans: 0 },
+            { id: 128, ar: "أُصْدِرَتْ جَرِيدَةُ \"الْأَمِين\" مِنْ .......", ml: "അൽ-അമീൻ പത്രം എവിടെ നിന്നാണ് പ്രസിദ്ധീകരിച്ചത്?", opts: ["كُوتْشِين", "كَالِيكُوت (കോഴിക്കോട്)", "تِرُوفَانَانْتَابُورَم", "كَنُّور"], ans: 1 },
+            { id: 129, ar: "مَا هُوَ النَّشِيدُ الْوَطَنِيُّ لِلْهِنْدِ؟", ml: "ഇന്ത്യയുടെ ദേശീയ ഗാനം ഏതാണ്?", opts: ["فَانْدِي مَاتَرَم", "جَنَ كَنَ مَنَ", "سَارِي جَهَان سِي أَتْشَا", "إِكْبَال"], ans: 1 },
+            { id: 130, ar: "فِي أَيَّةِ مُقَاطَعَةٍ تَقَعُ \"قَلْعَةُ بَيْكَال\"؟", ml: "ബേക്കൽ കോട്ട ഏത് ജില്ലയിലാണ് സ്ഥിതി ചെയ്യുന്നത്?", opts: ["كَنُّور", "كَاسَرْكُود (കാസർഗോഡ്)", "وَايَانَاد", "كُوزِيكُود"], ans: 1 },
+            { id: 131, ar: "كَمْ لَوْنًا فِي لِوَاءِ الْهِنْدِ؟", ml: "ഇന്ത്യൻ ദേശീയ പതാകയിൽ ആകെ എത്ര നിറങ്ങളുണ്ട്? (ചക്രം ഉൾപ്പെടെ)", opts: ["ثَلَاثَةُ أَلْوَانٍ", "أَرْبَعَةُ أَلْوَانٍ", "خَمْسَةُ أَلْوَانٍ", "لَوْنَانِ"], ans: 1 },
+            { id: 132, ar: "فِي أَيِّ مَدِينَةٍ فِي كِيرَالَام تَجِدُ الْقِطَارَ الْمِتْرُو؟", ml: "കേരളത്തിൽ മെട്രോ ട്രെയിൻ ഉള്ള നഗരം ഏതാണ്?", opts: ["كُوزِيكُود", "كُوتْشِين (കൊച്ചി)", "تْرِيشُور", "كُولَّام"], ans: 1 },
+            { id: 133, ar: "أَوَّلُ رَئِيسِ الْوُزَرَاءِ فِي كِيرَالَام ؟", ml: "കേരളത്തിലെ ആദ്യത്തെ മുഖ്യമന്ത്രി ആരായിരുന്നു?", opts: ["إِي. إِمْ. إِسْ نَمْبُودِيرِيبَاد", "بَاتُّوم تَانُو بِلَّاي", "آر شَنْكَر", "سِي أَتْشُوتَا مِينُون"], ans: 0 },
+            { id: 134, ar: "الْيَوْمُ الْعَالَمِيُّ لِلْمِيَاهِ؟", ml: "ലോക ജലദിനം എന്നാണ്?", opts: ["٢٢ مَارِس (മാർച്ച് 22)", "٥ يُونِيُو", "٢٢ إِبْرِيل", "١٦ سِبْتَمْبِر"], ans: 0 },
+            { id: 135, ar: "الْيَوْمُ الْوَطَنِيُّ لِلْمُعَلِّمِينَ فِي الْهِنْدِ؟", ml: "ഇന്ത്യയിൽ ദേശീയ അധ്യാപക ദിനം എന്നാണ്?", opts: ["٥ سِبْتَمْبِر", "٥ أُكْتُوبَر", "١٤ نُوفَمْبِر", "١١ نُوفَمْبِر"], ans: 0 },
+
+            // --- DAY 10 (Q136 - Q150) ---
+            { id: 136, ar: "مَنِ الَّتِي نَالَتْ جَائِزَةَ نُوبَلْ فِي أَصْغَرِ سِنٍّ ؟", ml: "ഏറ്റവും കുറഞ്ഞ പ്രായത്തിൽ നോബൽ സമ്മാനം നേടിയതാര്?", opts: ["مَلَالَا يُوسُفْ زَاي", "مَارِي كُورِي", "الأُمّ تِيرِيزَا", "غْرِيتَا ثُونْبِرْغ"], ans: 0 },
+            { id: 137, ar: "يَوْمُ الْقَمَرِ ؟", ml: "ചാന്ദ്രദിനം എന്നാണ് ആഘോഷിക്കുന്നത്?", opts: ["٢١ يُولِيُو (ജൂലൈ 21)", "١٥ أَغُسْطُس", "٥ يُونِيُو", "١٢ يَنَايِر"], ans: 0 },
+            { id: 138, ar: "مَنْ هُوَ أَوَّلُ رَجُلٍ نَزَلَ عَلَى الْقَمَرِ ؟", ml: "ചന്ദ്രനിൽ കാലുകുത്തിയ ആദ്യ മനുഷ്യൻ ആര്?", opts: ["يُورِي غَاغَارِين", "نِيل أَرْمْسِتْرُونَغ", "إِدْوِين أَلْدْرِين", "رَاكِيش شَرْمَا"], ans: 1 },
+            { id: 139, ar: "كَمْ عَدَدُ الْأَرْقَامِ فِي بِطَاقَةِ آدْهَار ؟", ml: "ആധാർ കാർഡിൽ എത്ര അക്കങ്ങളാണുള്ളത്?", opts: ["١٠ أَرْقَامٍ", "١٢ رَقْمًا", "١٤ رَقْمًا", "١٦ رَقْمًا"], ans: 1 },
+            { id: 140, ar: "مَنْ وَزِيرُ الدَّاخِلِيَّةِ حَالِيًّا فِي كِيرَالَام ؟", ml: "നിലവിലെ കേരള ആഭ്യന്തര മന്ത്രി ആരാണ്? (തിരുത്തിയ ഉത്തരം)", opts: ["بِينَارَاي فِيجَايَان (പിണറായി വിജയൻ)", "فِي شِيفَانْكُوتِي", "كِي إِنْ بَالَاغُوبَال", "بِي رَاجِيف"], ans: 0 },
+            { id: 141, ar: "مُنْشِئُ / مُؤَلِّفُ دُسْتُورِ الْهِنْدِ ؟", ml: "ഇന്ത്യൻ ഭരണഘടനയുടെ ശില്പി ആരാണ്?", opts: ["الدُّكْتُور بِي. آر. أَمْبِيدْكَار", "جَوَاهَرْ لَال نَهْرُو", "مَهَاتْمَا غَانْدِي", "سَرْدَار بَاتِيل"], ans: 0 },
+            { id: 142, ar: "أَيْنَ تَقَعُ جَامِعَةُ الْأَزْهَرِ ؟", ml: "അൽ-അസ്ഹർ സർവ്വകലാശാല എവിടെയാണ് സ്ഥിതി ചെയ്യുന്നത്?", opts: ["الْقَاهِرَةُ (കെയ്റോ)", "مَكَّةُ", "بَغْدَادُ", "دِمَشْقُ"], ans: 0 },
+            { id: 143, ar: "أَيْنَ يَقَعُ مَطَارُ كَالِيكُوت ؟", ml: "കോഴിക്കോട് വിമാനത്താവളം എവിടെയാണ്?", opts: ["كَرِيبُور (കരിപ്പൂർ - മലപ്പുറം)", "نِيدُومْبَاشِيرِي", "كَانُّور", "فِيلِي"], ans: 0 },
+            { id: 144, ar: "عُمْلَةُ الْكُوَيْتِ؟", ml: "കുവൈത്തിന്റെ നാണയം ഏതാണ്?", opts: ["رِيَالٌ", "دِينَارٌ", "دِرْهَمٌ", "لِيرَةٌ"], ans: 1 },
+            { id: 145, ar: "كَمْ عَدَدُ اللُّغَاتِ الرَّسْمِيَّةِ فِي الْأُمَمِ الْمُتَّحِدَةِ؟", ml: "ഐക്യരാഷ്ട്രസഭയിലെ (UN) ഔദ്യോഗിക ഭാഷകൾ എത്ര?", opts: ["٤ لُغَاتٍ", "٥ لُغَاتٍ", "٦ لُغَاتٍ", "٧ لُغَاتٍ"], ans: 2 },
+            { id: 146, ar: "مَا هُوَ أَوَّلُ شَهْرٍ فِي التَّقْوِيمِ الْمَلَيَالَمِيِّ؟", ml: "മലയാളം കലണ്ടറിലെ ആദ്യ മാസം ഏതാണ്?", opts: ["تْشِينْغَم (ചിങ്ങം)", "كَنِّي", "مِيدَم", "فْرِيشْتْشِيكَم"], ans: 0 },
+            { id: 147, ar: "كَمْ مُقَاطَعَةً فِي كِيرَالَام؟", ml: "കേരളത്തിൽ എത്ര ജില്ലകളുണ്ട്?", opts: ["١٢ مُقَاطَعَةً", "١٤ مُقَاطَعَةً", "١٥ مُقَاطَعَةً", "١٠ مُقَاطَعَاتٍ"], ans: 1 },
+            { id: 148, ar: "مَنْ هِيَ رَئِيسَةُ جُمْهُورِيَّةِ الْهِنْدِ حَالِيًّا ؟", ml: "നിലവിലെ ഇന്ത്യൻ രാഷ്ട്രപതി ആരാണ്?", opts: ["دُرُوبَدِي مُرْمُو (ദ്രൗപദി മുർമു)", "بْرَتِيبْهَا بَاتِيل", "سُونِيَا غَانْدِي", "نِيرْمَلَا سِيتَارَامَان"], ans: 0 },
+            { id: 149, ar: "مَنْ أَوَّلُ امْرَأَةٍ هِنْدِيَّةٍ ذَهَبَتْ إِلَى الْفَضَاءِ؟", ml: "ബഹിരാകാശത്തേക്ക് പോയ ആദ്യ ഇന്ത്യൻ വനിത ആര്?", opts: ["كَالْبَنَا تْشَاوْلَا", "سُونِيتَا وِيلْيَامْز", "تِيسِي تُومَاس", "إِنْدِيرَا غَانْدِي"], ans: 0 },
+            { id: 150, ar: "يَوْمٌ عَالَمِيٌّ لِسَلَامَةِ الْأَغْذِيَةِ؟", ml: "ലോക ഭക്ഷ്യസുരക്ഷാ ദിനം എന്നാണ്?", opts: ["٧ يُونِيُو (ജൂൺ 7)", "١٦ أُكْتُوبَر", "٥ يُونِيُو", "١ مَايُو"], ans: 0 },
+
+            // --- DAY 11 (Q151 - Q165) ---
+            { id: 151, ar: "مَا هِيَ السُّورَةُ الَّتِي تَعْدِلُ ثُلُثَ الْقُرْآنِ ؟", ml: "ഖുർആനിന്റെ മൂന്നിലൊന്നിന് തുല്യമായ സൂറത്ത് ഏത്?", opts: ["سُورَةُ الْفَاتِحَةِ", "سُورَةُ الْإِخْلَاصِ", "سُورَةُ الْفَلَقِ", "سُورَةُ النَّاسِ"], ans: 1 },
+            { id: 152, ar: "أَيُّ سُورَةٍ تُعْرَفُ بِـ \"قَلْبِ الْقُرْآنِ\"؟", ml: "'ഖുർആനിന്റെ ഹൃദയം' എന്നറിയപ്പെടുന്ന സൂറത്ത് ഏത്?", opts: ["سُورَةُ الرَّحْمَنِ", "سُورَةُ يس", "سُورَةُ الْكَهْفِ", "سُورَةُ الْمُلْكِ"], ans: 1 },
+            { id: 153, ar: "مَا السُّورَةُ الَّتِي تُعْرَفُ بِـ \"السَّبْعِ الْمَثَانِي\"؟", ml: "'അസ്സബ്ഉൽ മസാനി' എന്നറിയപ്പെടുന്ന സൂറത്ത് ഏത്?", opts: ["سُورَةُ الْفَاتِحَةِ", "سُورَةُ الْبَقَرَةِ", "سُورَةُ الْكَوْثَرِ", "سُورَةُ الْعَصْرِ"], ans: 0 },
+            { id: 154, ar: "مَا السُّورَةُ الَّتِي ذُكِرَتْ فِيهَا الْبَسْمَلَةُ مَرَّتَيْنِ ؟", ml: "രണ്ട് തവണ ബിസ്മി പരാമർശിക്കപ്പെട്ട സൂറത്ത് ഏത്?", opts: ["سُورَةُ التَّوْبَةِ", "سُورَةُ النَّمْلِ", "سُورَةُ الْفَاتِحَةِ", "سُورَةُ الْإِسْرَاءِ"], ans: 1 },
+            { id: 155, ar: "مَا السُّورَةُ الَّتِي ذُكِرَ فِي كُلِّ آيَاتِهَا لَفْظُ الْجَلَالَةِ \"الله\"؟", ml: "എല്ലാ ആയത്തുകളിലും 'അല്ലാഹു' എന്ന പദമുള്ള സൂറത്ത് ഏത്?", opts: ["سُورَةُ الْمُجَادَلَةِ", "سُورَةُ الْإِخْلَاصِ", "سُورَةُ الْحَشْرِ", "سُورَةُ الصَّفِّ"], ans: 0 },
+            { id: 156, ar: "صَحَابِيٌّ ذُكِرَ اسْمُهُ فِي الْقُرْآنِ ؟", ml: "ഖുർആനിൽ പേര് പരാമർശിക്കപ്പെട്ട സ്വഹാബി ആര്?", opts: ["أَبُو بَكْرٍ", "زَيْدُ بْنُ حَارِثَةَ", "عُمَرُ بْنُ الْخَطَّابِ", "بِلَالٌ"], ans: 1 },
+            { id: 157, ar: "مَا هِيَ أَطْوَلُ آيَةٍ فِي الْقُرْآنِ؟", ml: "ഖുർആനിലെ ഏറ്റവും വലിയ ആയത്ത് ഏതാണ്?", opts: ["آيَةُ الْكُرْسِيِّ", "آيَةُ الدَّيْنِ", "آيَةُ النُّورِ", "آيَةُ السَّيْفِ"], ans: 1 },
+            { id: 158, ar: "ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي ........", ml: "ഹദീസ് പൂർത്തിയാക്കുക: ഭൂമിയിലുള്ളവരോട് കരുണ കാണിക്കുക...", opts: ["الْبَحْرِ", "السَّمَاءِ", "الْبَيْتِ", "الْمَسْجِدِ"], ans: 1 },
+            { id: 159, ar: "صَحَابِيٌّ يُعْرَفُ بِـ \"سَيْفِ اللَّهِ\"؟", ml: "'സൈഫുല്ലാഹ്' (അല്ലാഹുവിന്റെ വാൾ) എന്നറിയപ്പെടുന്ന സ്വഹാബി?", opts: ["خَالِدُ بْنُ الْوَلِيدِ", "عَلِيُّ بْنُ أَبِي طَالِبٍ", "حَمْزَةُ", "سَعْدُ بْنُ أَبِي وَقَّاصٍ"], ans: 0 },
+            { id: 160, ar: "حَدِيثٌ اتَّفَقَ فِيهِ الْإِمَامُ الْبُخَارِيُّ وَالْإِمَامُ مُسْلِمٌ ، مَا هُوَ ؟", ml: "ഇമാം ബുഖാരിയും മുസ്‌ലിമും യോജിച്ചു റിപ്പോർട്ട് ചെയ്ത ഹദീസിന് എന്ത് പറയും?", opts: ["حَسَنٌ", "مُتَّفَقٌ عَلَيْهِ", "ضَعِيفٌ", "مُرْسَلٌ"], ans: 1 },
+            { id: 161, ar: "مَنْ أَوَّلُ خَلِيفَةٍ فِي الْإِسْلَامِ ؟", ml: "ഇസ്‌ലാമിലെ ഒന്നാമത്തെ ഖലീഫ ആരായിരുന്നു?", opts: ["عُمَرُ بْنُ الْخَطَّابِ", "أَبُو بَكْرِ الصِّدِّيقُ", "عُثْمَانُ بْنُ عَفَّانَ", "عَلِيُّ بْنُ أَبِي طَالِبٍ"], ans: 1 },
+            { id: 162, ar: "النَّبِيُّ الَّذِي وَرَدَ فِي الْقُرْآنِ أَكْثَرَ مَرَّاتٍ ؟", ml: "ഖുർആനിൽ ഏറ്റവും കൂടുതൽ തവണ പേര് വന്ന പ്രവാചകൻ ആര്?", opts: ["إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ", "مُوسَى عَلَيْهِ السَّلَامُ", "عِيسَى عَلَيْهِ السَّلَامُ", "نُوحٌ عَلَيْهِ السَّلَامُ"], ans: 1 },
+            { id: 163, ar: "مَسْجِدٌ مَعْرُوفٌ يَقَعُ فِي فِلَسْطِينَ كَانَ قِبْلَةً لِلْمُسْلِمِينَ ؟", ml: "ഫലസ്തീനിൽ സ്ഥിതി ചെയ്യുന്ന മുസ്‌ലിംകളുടെ ആദ്യ ഖിബ്‌ല ഏത് പള്ളിയാണ്?", opts: ["الْمَسْجِدُ الْأَقْصَى", "الْمَسْجِدُ الْأُمَوِيُّ", "مَسْجِدُ قُبَاء", "الْجَامِعُ الْأَزْهَرُ"], ans: 0 },
+            { id: 164, ar: "لِسُورَةِ الْإِخْلَاصِ اسْمٌ آخَرُ ، مَا هُوَ ؟", ml: "സൂറത്തുൽ ഇഖ്‌ലാസിന്റെ മറ്റൊരു പേര് എന്താണ്?", opts: ["سُورَةُ التَّوْحِيدِ", "سُورَةُ الشُّكْرِ", "سُورَةُ الْحَمْدِ", "سُورَةُ النَّصْرِ"], ans: 0 },
+            { id: 165, ar: "مَعَ مَنْ هَاجَرَ النَّبِيُّ ﷺ إِلَى الْمَدِينَةِ ؟", ml: "നബി ﷺ ആരുടെ കൂടെയാണ് മദീനയിലേക്ക് ഹിജ്റ പോയത്?", opts: ["عُمَرُ بْنُ الْخَطَّابِ", "أَبُو بَكْرِ الصِّدِّيقُ", "عَلِيُّ بْنُ أَبِي طَالِبٍ", "بِلَالٌ"], ans: 1 },
+
+            // --- DAY 12 (Q166 - Q180) ---
+            { id: 166, ar: "مَا هُوَ أَوَّلُ شَهْرٍ مِنْ تَقْوِيمِ الْهِجْرِيِّ؟", ml: "ഹിജ്റ വർഷത്തിലെ ആദ്യ മാസം ഏതാണ്?", opts: ["رَمَضَانُ", "مُحَرَّمُ", "صَفَرُ", "رَجَبُ"], ans: 1 },
+            { id: 167, ar: "أَكْتُبِ الشَّاذَّ: (خَدِيجَةُ - عَائِشَةُ - حَفْصَةُ - فَاطِمَةُ)", ml: "കൂട്ടത്തിൽ പെടാത്തത് ഏത്? (നബി ﷺ യുടെ മകൾ)", opts: ["خَدِيجَةُ", "عَائِشَةُ", "حَفْصَةُ", "فَاطِمَةُ"], ans: 3 },
+            { id: 168, ar: "مَنْ هُوَ شَاعِرُ النَّبِيِّ ﷺ ؟", ml: "'നബി ﷺ യുടെ കവി' എന്നറിയപ്പെടുന്നത് ആര്?", opts: ["حَسَّانُ بْنُ ثَابِتٍ", "كَعْبُ بْنُ زُهَيْرٍ", "لَبِيدٌ", "امْرُؤُ الْقَيْسِ"], ans: 0 },
+            { id: 169, ar: "مَنْ يُعْرَفُ بِـ \"عُمَرَ الثَّانِي\"؟", ml: "'രണ്ടാം ഉമർ' എന്നറിയപ്പെടുന്ന ഭരണാധികാരി ആര്?", opts: ["عُمَرُ بْنُ عَبْدِ الْعَزِيزِ", "هَارُونُ الرَّشِيدُ", "صَلَاحُ الدِّينِ", "طَارِقُ بْنُ زِيَادٍ"], ans: 0 },
+            { id: 170, ar: "فِي بِدَايَةِ سُورَةٍ ذَكَرَ اللَّهُ فَاكِهَتَيْنِ ، فَمَا هُمَا ؟", ml: "ഒരു സൂറത്തിന്റെ തുടക്കത്തിൽ അല്ലാഹു എടുത്തുപറഞ്ഞ രണ്ട് ഫലങ്ങൾ ഏവ?", opts: ["التُّفَّاحُ وَالْمَوْزُ", "التِّينُ وَالزَّيْتُونُ", "الرُّمَّانُ وَالْعِنَبُ", "التَّمْرُ وَالتِّينُ"], ans: 1 },
+            { id: 171, ar: "فِي أَيِّ يَوْمٍ يَقَعُ يَوْمُ عَرَفَةَ؟", ml: "അറഫാ ദിനം എന്നാണ്?", opts: ["١٠ ذِي الْحِجَّةِ", "٩ ذِي الْحِجَّةِ", "١٠ مُحَرَّم", "٢٧ رَمَضَان"], ans: 1 },
+            { id: 172, ar: "اسْمٌ آخَرُ لِسُورَةِ \"مُحَمَّد\"؟", ml: "സൂറത്ത് മുഹമ്മദിന്റെ മറ്റൊരു പേര് എന്താണ്?", opts: ["سُورَةُ الْقِتَالِ", "سُورَةُ الْفَتْحِ", "سُورَةُ النَّصْرِ", "سُورَةُ الْمُزَّمِّلِ"], ans: 0 },
+            { id: 173, ar: "نَبِيٌّ يُعْرَفُ بِـ \"رُوحِ اللَّهِ\"؟", ml: "'റൂഹുല്ലാഹ്' എന്നറിയപ്പെടുന്ന പ്രവാചകൻ ആര്?", opts: ["مُوسَى عَلَيْهِ السَّلَامُ", "عِيسَى عَلَيْهِ السَّلَامُ", "إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ", "يُوسُفُ عَلَيْهِ السَّلَامُ"], ans: 1 },
+            { id: 174, ar: "مَنْ يُعْرَفُ بِـ \"ذِي النُّورَيْنِ\"؟", ml: "'ദുന്നൂറൈൻ' (ഇരുപ്രകാശങ്ങളുടെ ഉടമ) എന്നറിയപ്പെടുന്ന സ്വഹാബി?", opts: ["عُثْمَانُ بْنُ عَفَّانَ", "أَبُو بَكْرٍ", "عُمَرُ بْنُ الْخَطَّابِ", "عَلِيُّ بْنُ أَبِي طَالِبٍ"], ans: 0 },
+            { id: 175, ar: "مَا اسْمُ الْقُنْبُلَةِ الَّتِي أُلْقِيَتْ عَلَى هِيرُوشِيمَا؟", ml: "ഹിരോഷിമയിൽ വർഷിച്ച അണുബോംബിന്റെ പേര് എന്ത്?", opts: ["فَاتْ مَان", "لِتِلْ بُوي (Little Boy)", "بِيجْ بُوي", "سُوبَر بُومْب"], ans: 1 },
+            { id: 176, ar: "مَا الْمَكَانُ الْمَعْرُوفُ بِـ \"نِيدَرْلَانْد كِيرَالَام\"؟", ml: "'കേരളത്തിന്റെ നെതർലാൻഡ്‌സ്' എന്നറിയപ്പെടുന്ന സ്ഥലം ഏത്?", opts: ["كُوتَّنَاد (കുട്ടനാട്)", "مُونَّار", "وَايَانَاد", "بِيكَال"], ans: 0 },
+            { id: 177, ar: "كَمْ عَدَدُ الدُّوَلِ الْعَرَبِيَّةِ؟", ml: "ലോകത്ത് ആകെ എത്ര അറബ് രാജ്യങ്ങളുണ്ട്?", opts: ["١٨ دَوْلَةً", "٢٢ دَوْلَةً", "٢٥ دَوْلَةً", "٢٠ دَوْلَةً"], ans: 1 },
+            { id: 178, ar: "أَوَّلُ مَسْجِدٍ فِي الْهِنْدِ؟", ml: "ഇന്ത്യയിലെ ആദ്യത്തെ മുസ്‌ലിം പള്ളി ഏതാണ്?", opts: ["مَسْجِدُ شِيرَامَان جُمُعَة (ചേരമാൻ പള്ളി)", "الْمَسْجِدُ الْجَامِعُ دِلْهِي", "مَسْجِدُ مَكَّة حَيْدَرْ آبَاد", "مَسْجِدُ مِثْقَال"], ans: 0 },
+            { id: 179, ar: "مَنْ صَمَّمَ الْعَلَمَ الْوَطَنِيَّ لِلْهِنْدِ ؟", ml: "ഇന്ത്യൻ ദേശീയ പതാക രൂപകൽപ്പന ചെയ്തത് ആര്?", opts: ["بِنْغَالِي فِينْكَايَا (പിംഗളി വെങ്കയ്യ)", "رَابِينْدَرَانَات طَاغُور", "مَهَاتْمَا غَانْدِي", "سُوبْهَاش تْشَانْدْرَا بُوس"], ans: 0 },
+            { id: 180, ar: "مَنْ هُوَ الْمُلَقَّبُ بِـ \"رَجُلِ الطُّيُورِ الْهِنْدِيِّ\"؟", ml: "'ഇന്ത്യയുടെ പക്ഷിമനുഷ്യൻ' എന്നറിയപ്പെടുന്നത് ആര്?", opts: ["الدُّكْتُور سَالِم عَلِي", "جَاغَدِيش تْشَانْدْرَا بُوس", "سِي فِي رَامَان", "إِمْ إِسْ سْوَامِينَاثَان"], ans: 0 },
+
+            // --- DAY 13 (Q181 - Q195) ---
+            { id: 181, ar: "مَا هُوَ الذَّهَبُ الْأَسْوَدُ ؟", ml: "'കറുത്ത സ്വർണ്ണം' എന്നറിയപ്പെടുന്ന സുഗന്ധവ്യഞ്ജനം ഏത്?", opts: ["الْهَيْلُ", "الْفُلْفُلُ الْأَسْوَدُ (കുരുമുളക്)", "الْقَرَنْفُلُ", "الْقِرْفَةُ"], ans: 1 },
+            { id: 182, ar: "مَا هِيَ الْفَرَاشَةُ الرَّسْمِيَّةُ لِوِلَايَةِ كِيرَالَام؟", ml: "കേരളത്തിന്റെ ഔദ്യോഗിക ചിത്രശലഭം ഏതാണ്?", opts: ["بُودَا مَايُورِي (ബുദ്ധമയൂരി)", "مَلَابَار تْرِي نِيمْف", "سَاذَرْن بُورْد وِينْغ", "مُونَارْك"], ans: 0 },
+            { id: 183, ar: "مَنْ هُوَ مُؤَسِّسُ جَرِيدَةِ \"سُوَدِيشَابِيمَانِي\"؟", ml: "'സ്വദേശാഭിമാനി' പത്രം സ്ഥാപിച്ചത് ആരാണ്?", opts: ["وَكَّم عَبْدُ الْقَادِرِ مَوْلَوِي (വക്കം മൗലവി)", "رَامَاكِرِيشْنَا بِلَّاي", "كِي كِيلَابَّان", "مُحَمَّد عَبْدُ الرَّحْمَن"], ans: 0 },
+            { id: 184, ar: "مَنْ هُوَ أَبُو اللُّغَةِ الْمَلَيَالَمِيَّةِ ؟", ml: "മലയാള ഭാഷയുടെ പിതാവ് എന്നറിയപ്പെടുന്നത് ആര്?", opts: ["تُونْجَاتْ رَامَانُوجَان إِزُوتَّاتْشَان", "كُونْجَان نَمْبِيَار", "تْشِيرُوشِيرِي", "فَالَّاتُول"], ans: 0 },
+            { id: 185, ar: "مَا هِيَ أَكْبَرُ وِلَايَةٍ فِي الْهِنْدِ؟", ml: "വിസ്തീർണ്ണത്തിൽ ഇന്ത്യയിലെ ഏറ്റവും വലിയ സംസ്ഥാനം ഏത്?", opts: ["مَاهَارَاشْتْرَا", "رَاجَسْتَان (രാജസ്ഥാൻ)", "أُوتَّار بَرَادِيش", "مَادْهِيَا بَرَادِيش"], ans: 1 },
+            { id: 186, ar: "أَيُّ مُقَاطَعَةٍ فِي كِيرَالَام تُعْرَفُ بِـ \"مَجْمَعِ اللُّغَاتِ السَّبْعِ\"؟", ml: "'സപ്തഭാഷാ സംഗമഭൂമി' എന്നറിയപ്പെടുന്ന കേരളത്തിലെ ജില്ല ഏത്?", opts: ["كَاسَرْكُود (കാസർഗോഡ്)", "وَايَانَاد", "كَنُّور", "بَالَاكَاد"], ans: 0 },
+            { id: 187, ar: "مَتَى أُسِّسَتْ وِلَايَةُ كِيرَالَام ؟", ml: "കേരള സംസ്ഥാനം രൂപീകൃതമായത് എന്നാണ്?", opts: ["١ نُوفَمْبِر ١٩٥٦ م", "١٥ أَغُسْطُس ١٩٤٧ م", "٢٦ يَنَايِر ١٩٥٠ م", "١ نُوفَمْبِر ١٩٥٠ م"], ans: 0 },
+            { id: 188, ar: "فِي أَيِّ بَلَدٍ تَقَعُ هِيرُوشِيمَا وَنَاغَاسَاكِي؟", ml: "ഹിരോഷിമയും നാഗസാക്കിയും ഏത് രാജ്യത്താണ്?", opts: ["الصِّينُ", "الْيَابَانُ (ജപ്പാൻ)", "كُورِيَا", "رُوسِيَا"], ans: 1 },
+            { id: 189, ar: "مَنْ أَسَّسَ جَامِعَةَ كَالِيكُوت ؟", ml: "കാലിക്കറ്റ് സർവ്വകലാശാല സ്ഥാപിക്കാൻ മുൻകൈ എടുത്തത് ആര്?", opts: ["سِي إِيتْش مُحَمَّد كُويَا", "إِي إِمْ إِسْ", "كِي كَرُونَاكَرَان", "سِي أَتْشُوتَا مِينُون"], ans: 0 },
+            { id: 190, ar: "مَا اللَّوْنُ الْأَعْلَى فِي الْعَلَمِ الْهِنْدِيِّ ؟", ml: "ഇന്ത്യൻ പതാകയുടെ ഏറ്റവും മുകളിലുള്ള നിറം ഏതാണ്?", opts: ["اللَّوْنُ الْأَخْضَرُ", "اللَّوْنُ الزَّعْفَرَانِيُّ (കുങ്കുമം)", "اللَّوْنُ الْأَبْيَضُ", "اللَّوْنُ الْأَزْرَقُ"], ans: 1 },
+            { id: 191, ar: "مَا هُوَ الْيَوْمُ الْعَالَمِيُّ لِلْبَرِيدِ ؟", ml: "ലോക തപാൽ ദിനം എന്നാണ്?", opts: ["٩ أُكْتُوبَر (ഒക്ടോബർ 9)", "٥ سِبْتَمْبِر", "١٤ نُوفَمْبِر", "١٠ دِيسَمْبِر"], ans: 0 },
+            { id: 192, ar: "فِي أَيِّ رِيَاضَةٍ اشْتَهَرَ بِي. آر. سْرِيجِيش ؟", ml: "പി. ആർ. ശ്രീജേഷ് ഏത് കായിക ഇനത്തിലാണ് പ്രശസ്തൻ?", opts: ["كُرَةُ الْقَدَمِ", "الْهُوكِي (ഹോക്കി)", "الْكِرِيكِيت", "الْكُرَةُ الطَّائِرَةُ"], ans: 1 },
+            { id: 193, ar: "سَهَل عَبْدُ الصَّمَد مَشْهُورٌ فِي لُعْبَةِ ....؟", ml: "സഹൽ അബ്ദുൽ സമദ് ഏത് കളിയിലാണ് പ്രശസ്തൻ?", opts: ["الْكِرِيكِيت", "كُرَةِ الْقَدَمِ (ഫുട്ബോൾ)", "التِّنِس", "الْهُوكِي"], ans: 1 },
+            { id: 194, ar: "مَنْ فَازَ بِالْحِذَاءِ الذَّهَبِيِّ فِي كَأْسِ الْعَالَمِ ٢٠٢٢؟", ml: "2022 ലോകകപ്പ് ഫുട്ബോളിൽ ഗോൾഡൻ ബൂട്ട് നേടിയത് ആര്?", opts: ["لِيُونِيل مِيسِي", "كِيلِيَان إِمْبَابِي", "نِيمَار", "كْرِيسْتِيَانُو رُونَالْدُو"], ans: 1 },
+            { id: 195, ar: "مَنْ أَوَّلُ لَاعِبٍ سَجَّلَ ١٠٠ قَرْنٍ فِي تَارِيخِ الْكِرِيكِيتِ الدَّوْلِيِّ؟", ml: "അന്താരാഷ്ട്ര ക്രിക്കറ്റിൽ 100 സെഞ്ച്വറികൾ നേടിയ ആദ്യ താരം ആര്?", opts: ["فِيرَات كُوهْلِي", "سَاتْشِين تِينْدُولْكَار", "رُوهِيت شَرْمَا", "إِمْ إِسْ دُونِي"], ans: 1 },
+
+            // --- DAY 14 (Q196 - Q200 + 10 Bonus LP Questions) ---
+            { id: 196, ar: "أَيُّ فَرِيقٍ نَالَ كَأْسَ الْعَالَمِ فِي كُرَةِ الْقَدَمِ ٢٠٢٢؟", ml: "2022 ഫിഫ ലോകകപ്പ് നേടിയ രാജ്യം ഏത്? (തിരുത്തിയ ഉത്തരം)", opts: ["فَرَنْسَا", "أَرْجَنْتِينَا (അർജന്റീന)", "الْبَرَازِيل", "إِسْبَانْيَا"], ans: 1 },
+            { id: 197, ar: "مَنْ تُعْرَفُ بِـ \"بَيُولِي إِكْسِبْرِس\"؟", ml: "'പയ്യോളി എക്സ്പ്രസ്' എന്നറിയപ്പെടുന്ന കായിക താരം ആര്?", opts: ["بِي. تِي. أُوشَا", "أَنْجُو بُوبِي جُورْج", "شَايْنِي وِيلْسُون", "مَارِي كُوم"], ans: 0 },
+            { id: 198, ar: "عَرِّبْ : Football", ml: "ഫുട്ബോളിന് അറബിയിൽ എന്ത് പറയും?", opts: ["كُرَةُ السَّلَّةِ", "كُرَةُ الْقَدَمِ", "كُرَةُ الطَّائِرَةِ", "كُرَةُ الْيَدِ"], ans: 1 },
+            { id: 199, ar: "أَيْنَ جَرَتِ الْأَلْعَابُ الْأُولِمْبِيَّةُ فِي سَنَةِ ٢٠٢٤ م ؟", ml: "2024 ഒളിമ്പിക്സ് നടന്ന നഗരം ഏതാണ്?", opts: ["طُوكْيُو", "بَارِيس / فَرَنْسَا", "لَنْدَن", "بِكِين"], ans: 1 },
+            { id: 200, ar: "كَمْ عَدَدُ اللَّاعِبِينَ فِي فَرِيقِ كُرَةِ الْقَدَمِ ؟", ml: "ഒരു ഫുട്ബോൾ ടീമിൽ എത്ര കളിക്കാർ ഉണ്ടാകും?", opts: ["٩ لَاعِبِينَ", "١١ لَاعِبًا", "٧ لَاعِبِينَ", "١٥ لَاعِبًا"], ans: 1 },
+            // 10 Bonus LP Exam Practice Questions (Out-of-bank practice)
+            { id: 201, ar: "مَا هُوَ الطَّائِرُ الرَّسْمِيُّ لِوِلَايَةِ كِيرَالَام؟", ml: "കേരളത്തിന്റെ ഔദ്യോഗിക പക്ഷി ഏതാണ്?", opts: ["الطَّاوُوسُ", "الْبُوقِير (മലമുഴക്കി വേഴാമ്പൽ)", "الْحَمَامَةُ", "الْبَبَّغَاءُ"], ans: 1 },
+            { id: 202, ar: "مَا هِيَ الزَّهْرَةُ الرَّسْمِيَّةُ لِوِلَايَةِ كِيرَالَام؟", ml: "കേരളത്തിന്റെ ഔദ്യോഗിക പുഷ്പം ഏതാണ്?", opts: ["اللُّوتُس", "كُونَّا (കണിക്കൊന്ന)", "الْيَاسَمِين", "الْوَرْدَة"], ans: 1 },
+            { id: 203, ar: "مَا هُوَ الْحَيَوَانُ الرَّسْمِيُّ لِوِلَايَةِ كِيرَالَام؟", ml: "കേരളത്തിന്റെ ഔദ്യോഗിക മൃഗം ഏതാണ്?", opts: ["النَّمِرُ", "الْفِيلُ (ആന)", "الْأَسَدُ", "الْغَزَالُ"], ans: 1 },
+            { id: 204, ar: "كَمْ عَدَدُ حُرُوفِ اللُّغَةِ الْعَرَبِيَّةِ؟", ml: "അറബി ഭാഷയിൽ ആകെ എത്ര അക്ഷരങ്ങളുണ്ട്?", opts: ["٢٦ حَرْفًا", "٢٨ حَرْفًا", "٣٠ حَرْفًا", "٢٤ حَرْفًا"], ans: 1 },
+            { id: 205, ar: "مَا جَمْعُ كَلِمَةِ \"قَلَم\"؟", ml: "'ഖലം' (പേന) എന്നതിന്റെ ബഹുവചനം എന്ത്?", opts: ["قَلَمَاتٌ", "أَقْلَامٌ", "قُلُومٌ", "مَقَالِمُ"], ans: 1 },
+            { id: 206, ar: "أَيْنَ تَقَعُ مَدْرَسَةُ كَرِينْكَلَّاي (V P A L P)؟", ml: "കരിങ്കല്ലായി വി പി എ എൽ പി സ്കൂൾ ഏത് ജില്ലയിലാണ്?", opts: ["وَايَانَاد", "كَالِيكُوت (കോഴിക്കോട്)", "مَلَابُورَم", "كَنُّور"], ans: 1 },
+            { id: 207, ar: "مَا هُوَ الْيَوْمُ الْعَالَمِيُّ لِلْبِيئَةِ؟", ml: "ലോക പരിസ്ഥിതി ദിനം എന്നാണ്?", opts: ["٥ يُونِيُو (ജൂൺ 5)", "٢٢ إِبْرِيل", "١٦ سِبْتَمْبِر", "٥ سِبْتَمْبِر"], ans: 0 },
+            { id: 208, ar: "ضِدُّ كَلِمَةِ \"كَبِير\"؟", ml: "'കബീർ' (വലിയത്) എന്നതിന്റെ വിപരീതപദം എന്ത്?", opts: ["طَوِيلٌ", "صَغِيرٌ", "جَمِيلٌ", "سَرِيعٌ"], ans: 1 },
+            { id: 209, ar: "كَمْ شَهْرًا فِي السَّنَةِ الْهِجْرِيَّةِ؟", ml: "ഒരു ഹിജ്റ വർഷത്തിൽ എത്ര മാസങ്ങളുണ്ട്?", opts: ["١٠ أَشْهُرٍ", "١٢ شَهْرًا", "١١ شَهْرًا", "١٤ شَهْرًا"], ans: 1 },
+            { id: 210, ar: "مَا مَعْنَى \"شُكْرًا\" فِي اللُّغَةِ الْمَلَيَالَمِيَّةِ؟", ml: "'ശുക്റൻ' എന്നതിന്റെ മലയാളം അർത്ഥം എന്ത്?", opts: ["സ്വാഗതം", "നന്ദി", "ക്ഷമിക്കണം", "വിട"], ans: 1 }
+        ];
+
+        // =========================================================================
+        // 3. FIREBASE REAL-TIME SYNC
+        // =========================================================================
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let liveScoresData = [];
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'almahir-karinkallai-lp-2026';
+
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            subscribeToLeaderboard();
+                        }
+                    });
+                }
+            } catch (err) {
+                console.warn("Firebase offline fallback active:", err);
+            }
+        }
+
+        function subscribeToLeaderboard() {
+            if (!db || !currentUser) return;
+            const scoresRef = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_scores');
+            onSnapshot(scoresRef, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ docId: docSnap.id, ...docSnap.data() });
+                });
+                // Sort newest first in memory
+                items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                liveScoresData = items;
+                renderTeacherTable();
+            }, (error) => {
+                console.error("Firestore snapshot error:", error);
+            });
+        }
+
+        async function saveAttemptToCloud(attemptObj) {
+            if (!db || !currentUser) {
+                liveScoresData.unshift({ docId: 'local_' + Date.now(), ...attemptObj });
+                renderTeacherTable();
+                return;
+            }
+            try {
+                const scoresRef = collection(db, 'artifacts', appId, 'public', 'data', 'quiz_scores');
+                await addDoc(scoresRef, {
+                    ...attemptObj,
+                    uid: currentUser.uid,
+                    timestamp: serverTimestamp()
+                });
+            } catch (err) {
+                console.error("Error saving score:", err);
+                liveScoresData.unshift({ docId: 'local_' + Date.now(), ...attemptObj });
+                renderTeacherTable();
+            }
+        }
+
+        // =========================================================================
+        // 4. QUIZ STATE & GAME LOGIC
+        // =========================================================================
+        let state = {
+            studentName: '',
+            currentDay: 1,
+            dayQuestions: [],
+            qIndex: 0,
+            score: 0,
+            answered: false,
+            history: []
+        };
+
+        function renderDaysGrid() {
+            const grid = document.getElementById('daysGrid');
+            const filterSelect = document.getElementById('dayFilterSelect');
+            grid.innerHTML = '';
+
+            DAY_TOPICS.forEach((item) => {
+                const startQ = (item.day - 1) * 15 + 1;
+                const endQ = item.day * 15;
+                
+                const card = document.createElement('button');
+                card.className = "bg-white hover:bg-emerald-50 active:scale-95 transition-all p-4 rounded-3xl border-2 border-emerald-100 hover:border-emerald-400 shadow-sm text-left flex flex-col justify-between group";
+                card.onclick = () => startDayQuiz(item.day);
+                card.innerHTML = `
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <span class="bg-emerald-800 text-white text-xs font-extrabold px-2.5 py-1 rounded-xl group-hover:bg-amber-400 group-hover:text-emerald-950 transition-colors">
+                            Day ${item.day}
+                        </span>
+                        <span class="text-xl">${item.icon}</span>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-extrabold text-slate-800 leading-snug mb-1">${item.title}</p>
+                        <p class="text-[11px] font-semibold text-slate-400">ചോദ്യം ${startQ} - ${endQ}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                const opt = document.createElement('option');
+                opt.value = item.day;
+                opt.textContent = `Day ${item.day} — ${item.title}`;
+                filterSelect.appendChild(opt);
+            });
+        }
+
+        window.saveNameLocally = function() {
+            state.studentName = document.getElementById('studentNameInput').value.trim();
+        };
+
+        window.copyAppLink = function() {
+            const url = window.location.href;
+            const shareText = `🌙 *അൽ മാഹിർ ടാലന്റ് പരീക്ഷ — 14 ദിവസത്തെ ഓൺലൈൻ ക്വിസ്*\n🏫 കരിങ്കല്ലായി വി പി എ എൽ പി സ്കൂൾ\n\nകുട്ടികൾ താഴെ കാണുന്ന ലിങ്കിൽ ക്ലിക്ക് ചെയ്ത് പേരെഴുതി ക്വിസ് കളിക്കുക:\n${url}`;
+            const ta = document.createElement('textarea');
+            ta.value = shareText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast("ക്വിസ് ലിങ്കും സന്ദേശവും കോപ്പി ചെയ്തു! വാട്സ്ആപ്പ് ഗ്രൂപ്പിൽ പേസ്റ്റ് ചെയ്യാം.", "✅");
+        };
+
+        function showToast(msg, icon = "ℹ️") {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').textContent = icon;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3200);
+        }
+
+        function switchView(viewId) {
+            ['studentHomeView', 'quizView', 'resultView', 'teacherDashboardView'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.startDayQuiz = function(dayNum) {
+            const nameInput = document.getElementById('studentNameInput').value.trim();
+            if (!nameInput) {
+                showToast("ദയവായി ആദ്യം കുട്ടിയുടെ പേര് എഴുതുക!", "✍️");
+                document.getElementById('studentNameInput').focus();
+                return;
+            }
+            state.studentName = nameInput;
+            state.currentDay = dayNum;
+            const startIdx = (dayNum - 1) * 15;
+            state.dayQuestions = ALL_QUESTIONS.slice(startIdx, startIdx + 15);
+            state.qIndex = 0;
+            state.score = 0;
+            state.history = [];
+
+            document.getElementById('quizDayBadge').textContent = `Day ${dayNum}`;
+            document.getElementById('quizPlayerBadge').textContent = `👤 ${state.studentName}`;
+            switchView('quizView');
+            renderCurrentQuestion();
+        };
+
+        function renderCurrentQuestion() {
+            state.answered = false;
+            const q = state.dayQuestions[state.qIndex];
+            const total = state.dayQuestions.length;
+
+            document.getElementById('quizScoreBadge').textContent = `സ്കോർ: ${state.score}`;
+            document.getElementById('questionCounterText').textContent = `ചോദ്യം ${state.qIndex + 1} / ${total}`;
+            document.getElementById('quizProgressBar').style.width = `${((state.qIndex + 1) / total) * 100}%`;
+            document.getElementById('qNumberTag').textContent = `ചോദ്യബാങ്ക് #${q.id}`;
+            document.getElementById('arabicQuestionText').textContent = q.ar;
+            document.getElementById('malayalamHintText').textContent = q.ml;
+
+            document.getElementById('feedbackBanner').classList.add('hidden');
+            document.getElementById('nextBtnWrapper').classList.add('hidden');
+
+            const optsContainer = document.getElementById('optionsContainer');
+            optsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.opts.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `optBtn_${idx}`;
+                btn.className = "w-full p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/60 active:scale-99 transition-all flex items-center justify-between gap-3 text-right bg-white shadow-sm";
+                btn.onclick = () => selectOption(idx);
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+                        ${letters[idx]}
+                    </span>
+                    <span class="arabic-text text-lg sm:text-xl font-bold text-slate-800 flex-grow">
+                        ${optText}
+                    </span>
+                    <span id="optStatus_${idx}" class="text-lg shrink-0"></span>
+                `;
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIdx) {
+            if (state.answered) return;
+            state.answered = true;
+
+            const q = state.dayQuestions[state.qIndex];
+            const isCorrect = selectedIdx === q.ans;
+            if (isCorrect) {
+                state.score++;
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+
+            state.history.push({ q, selectedIdx, isCorrect });
+            document.getElementById('quizScoreBadge').textContent = `സ്കോർ: ${state.score}`;
+
+            q.opts.forEach((_, idx) => {
+                const btn = document.getElementById(`optBtn_${idx}`);
+                const statusIcon = document.getElementById(`optStatus_${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-emerald-500', 'hover:bg-emerald-50/60');
+
+                if (idx === q.ans) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-emerald-600', 'bg-emerald-100');
+                    statusIcon.textContent = '✅';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('border-slate-200', 'bg-white');
+                    btn.classList.add('border-rose-500', 'bg-rose-100');
+                    statusIcon.textContent = '❌';
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            const fb = document.getElementById('feedbackBanner');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+            if (isCorrect) {
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                fb.innerHTML = `🎉 മിടുക്കൻ/മിടുക്കി! ശരിയുത്തരം!`;
+            } else {
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                fb.innerHTML = `💡 ശരിയുത്തരം: <span class="arabic-text font-bold underline">${q.opts[q.ans]}</span>`;
+            }
+
+            const isLast = state.qIndex === state.dayQuestions.length - 1;
+            document.getElementById('nextBtnText').textContent = isLast ? 'ഫലം കാണുക (Finish)' : 'അടുത്ത ചോദ്യം';
+            document.getElementById('nextBtnWrapper').classList.remove('hidden');
+        }
+
+        window.nextQuestion = function() {
+            if (state.qIndex < state.dayQuestions.length - 1) {
+                state.qIndex++;
+                renderCurrentQuestion();
+            } else {
+                finishQuiz();
+            }
+        };
+
+        async function finishQuiz() {
+            const total = state.dayQuestions.length;
+            const isMahirStar = state.score >= 12;
+            const pct = Math.round((state.score / total) * 100);
+
+            document.getElementById('resStudentMeta').textContent = `${state.studentName} • Day ${state.currentDay}`;
+            document.getElementById('resScoreNum').textContent = state.score;
+            document.getElementById('resPercentageText').textContent = `${pct}% മാർക്ക്`;
+
+            const starBadge = document.getElementById('mahirStarBadge');
+            const resIcon = document.getElementById('resultIcon');
+            const resTitle = document.getElementById('resultTitle');
+            const resSub = document.getElementById('resultSubtitle');
+
+            if (isMahirStar) {
+                playSound('win');
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+                }
+                resIcon.textContent = '⭐';
+                resTitle.textContent = 'അഭിനന്ദനങ്ങൾ! 🎉';
+                resSub.textContent = 'നിങ്ങൾ 12-ൽ കൂടുതൽ മാർക്ക് നേടി മാഹിർ സ്റ്റാർ സ്വന്തമാക്കി!';
+                starBadge.classList.remove('hidden');
+            } else {
+                resIcon.textContent = '👏';
+                resTitle.textContent = 'നല്ല ശ്രമം!';
+                resSub.textContent = '12 മാർക്ക് നേടിയാൽ മാഹിർ സ്റ്റാർ ലഭിക്കും. വീണ്ടും ശ്രമിച്ചു നോക്കൂ!';
+                starBadge.classList.add('hidden');
+            }
+
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+            state.history.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-2xl border text-xs sm:text-sm ${item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+                div.innerHTML = `
+                    <div class="flex justify-between items-start gap-2 mb-1">
+                        <span class="font-bold text-slate-600">${i + 1}. ${item.q.ml}</span>
+                        <span>${item.isCorrect ? '✅' : '❌'}</span>
+                    </div>
+                    <p class="arabic-text font-bold text-emerald-950 text-base">${item.q.ar}</p>
+                    <p class="text-xs font-bold text-emerald-800 mt-1">ഉത്തരം: <span class="arabic-text">${item.q.opts[item.q.ans]}</span></p>
+                `;
+                reviewList.appendChild(div);
+            });
+
+            switchView('resultView');
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ', ' + now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+            await saveAttemptToCloud({
+                studentName: state.studentName,
+                day: state.currentDay,
+                score: state.score,
+                total: total,
+                percentage: pct,
+                mahirStar: isMahirStar,
+                timeLabel: timeStr,
+                createdAtMs: Date.now()
+            });
+        }
+
+        window.shareOnWhatsApp = function() {
+            const pct = Math.round((state.score / 15) * 100);
+            const starText = state.score >= 12 ? "⭐ Mahir Star നേടി!" : "👏 പൂർത്തിയാക്കി";
+            const msg = `*Al Mahir Talent Exam — 14-Day Quiz Challenge*\n` +
+                        `🏫 *Karinkallai V P A L P School* (കരിങ്കല്ലായി വി പി എ എൽ പി സ്കൂൾ)\n\n` +
+                        `👤 *വിദ്യാർത്ഥി:* ${state.studentName}\n` +
+                        `📅 *ദിവസം:* Day ${state.currentDay}\n` +
+                        `🏆 *സ്കോർ:* ${state.score} / 15 (${pct}%)\n` +
+                        `🌟 *പദവി:* ${starText}`;
+            const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        };
+
+        window.retryCurrentDay = function() {
+            startDayQuiz(state.currentDay);
+        };
+
+        window.confirmExitQuiz = function() {
+            document.getElementById('exitQuizModal').classList.remove('hidden');
+        };
+
+        window.goHome = function() {
+            document.getElementById('exitQuizModal').classList.add('hidden');
+            switchView('studentHomeView');
+        };
+
+        // =========================================================================
+        // 5. TEACHER DASHBOARD LOGIC (PIN: 1936)
+        // =========================================================================
+        window.openTeacherLogin = function() {
+            document.getElementById('teacherPinInput').value = '';
+            document.getElementById('teacherPinModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('teacherPinInput').focus(), 100);
+        };
+
+        window.closeTeacherModal = function() {
+            document.getElementById('teacherPinModal').classList.add('hidden');
+        };
+
+        window.verifyTeacherPin = function() {
+            const pin = document.getElementById('teacherPinInput').value.trim();
+            if (pin === '1936') {
+                closeTeacherModal();
+                renderTeacherTable();
+                switchView('teacherDashboardView');
+            } else {
+                showToast("തെറ്റായ പിൻ നമ്പർ! (PIN: 1936)", "❌");
+            }
+        };
+
+        window.exitTeacherMode = function() {
+            switchView('studentHomeView');
+        };
+
+        window.renderTeacherTable = function() {
+            const filterVal = document.getElementById('dayFilterSelect').value;
+            const tbody = document.getElementById('teacherTableBody');
+
+            const filtered = filterVal === 'ALL'
+                ? liveScoresData
+                : liveScoresData.filter(item => String(item.day) === String(filterVal));
+
+            document.getElementById('statTotalAttempts').textContent = filtered.length;
+            const starsCount = filtered.filter(i => i.mahirStar).length;
+            document.getElementById('statTotalStars').textContent = starsCount;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-10 text-center text-slate-400 font-semibold">
+                            ഇതുവരെ ആരും ഈ ക്വിസ് പൂർത്തിയാക്കിയിട്ടില്ല.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            filtered.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-emerald-50/40 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-400">${index + 1}</td>
+                    <td class="py-3 px-4 font-extrabold text-slate-800">${escapeHtml(row.studentName)}</td>
+                    <td class="py-3 px-4">
+                        <span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-lg text-xs">
+                            Day ${row.day}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 font-extrabold text-emerald-900">${row.score} / ${row.total || 15}</td>
+                    <td class="py-3 px-4">
+                        ${row.mahirStar
+                            ? '<span class="bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-full text-xs">⭐ Mahir Star</span>'
+                            : '<span class="text-slate-400 text-xs font-semibold">പരിശീലിക്കുന്നു</span>'}
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${row.timeLabel || '-'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        };
+
+        window.copyLeaderboardSummary = function() {
+            const filterVal = document.getElementById('dayFilterSelect').value;
+            const filtered = filterVal === 'ALL'
+                ? liveScoresData
+                : liveScoresData.filter(item => String(item.day) === String(filterVal));
+
+            if (filtered.length === 0) {
+                showToast("കോപ്പി ചെയ്യാൻ വിവരങ്ങളൊന്നുമില്ല.", "ℹ️");
+                return;
+            }
+
+            let text = `*Al Mahir Quiz Leaderboard (${filterVal === 'ALL' ? 'All Days' : 'Day ' + filterVal})*\n` +
+                       `🏫 Karinkallai V P A L P School\n\n`;
+            filtered.forEach((r, idx) => {
+                text += `${idx + 1}. ${r.studentName} (Day ${r.day}) — ${r.score}/15 ${r.mahirStar ? '⭐' : ''}\n`;
+            });
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast("Leaderboard കോപ്പി ചെയ്തു! ഇനി വാട്സ്ആപ്പ് ഗ്രൂപ്പിൽ പേസ്റ്റ് ചെയ്യാം.", "✅");
+        };
+
+        window.openResetModal = function() {
+            document.getElementById('resetConfirmModal').classList.remove('hidden');
+        };
+
+        window.clearTeacherEntries = async function() {
+            document.getElementById('resetConfirmModal').classList.add('hidden');
+            const filterVal = document.getElementById('dayFilterSelect').value;
+            const toDelete = filterVal === 'ALL'
+                ? [...liveScoresData]
+                : liveScoresData.filter(item => String(item.day) === String(filterVal));
+
+            for (const item of toDelete) {
+                if (db && currentUser && item.docId && !item.docId.startsWith('local_')) {
+                    try {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quiz_scores', item.docId));
+                    } catch (e) { console.error(e); }
+                }
+            }
+            liveScoresData = filterVal === 'ALL'
+                ? []
+                : liveScoresData.filter(item => String(item.day) !== String(filterVal));
+            renderTeacherTable();
+            showToast("തിരഞ്ഞെടുത്ത എൻട്രികൾ മായ്ച്ചു.", "🗑️");
+        };
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        document.getElementById('teacherPinInput').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') verifyTeacherPin();
+        });
+
+        renderDaysGrid();
+        initFirebase();
+    </script>
+</body>
+</html>
